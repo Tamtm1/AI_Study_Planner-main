@@ -1,0 +1,15 @@
+
+> frontend@0.0.0 e2e
+> playwright test --grep parent configures a plan --project=desktop-firefox --repeat-each=2 --reporter=list --output=/tmp/studyplanner-completion-20261017/playwright-confirmation-final
+
+
+Running 2 tests using 1 worker
+
+(node:60055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-firefox] › e2e/parent-planner.spec.ts:60:1 › parent configures a plan, student completes a lesson, and parent sees progress (36.8s)
+(node:60141) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [desktop-firefox] › e2e/parent-planner.spec.ts:60:1 › parent configures a plan, student completes a lesson, and parent sees progress (34.8s)
+
+  2 passed (1.2m)

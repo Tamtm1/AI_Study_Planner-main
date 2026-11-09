@@ -1,0 +1,24 @@
+
+> frontend@0.0.0 e2e
+> playwright test e2e/setup-navigation.spec.ts --output=/tmp/studyplanner-ci-navigation-20261018/navigation-final-output
+
+
+Running 5 tests using 1 worker
+
+(node:7259) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › e2e/setup-navigation.spec.ts:5:1 › setup navigation survives returning to the parent tab, theme changes, reload and viewport changes (17.1s)
+(node:7274) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [mobile-chromium] › e2e/setup-navigation.spec.ts:5:1 › setup navigation survives returning to the parent tab, theme changes, reload and viewport changes (16.3s)
+(node:7308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [desktop-firefox] › e2e/setup-navigation.spec.ts:5:1 › setup navigation survives returning to the parent tab, theme changes, reload and viewport changes (17.2s)
+(node:7349) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [desktop-webkit] › e2e/setup-navigation.spec.ts:5:1 › setup navigation survives returning to the parent tab, theme changes, reload and viewport changes (12.6s)
+(node:7370) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [mobile-webkit] › e2e/setup-navigation.spec.ts:5:1 › setup navigation survives returning to the parent tab, theme changes, reload and viewport changes (12.9s)
+
+  5 passed (1.3m)

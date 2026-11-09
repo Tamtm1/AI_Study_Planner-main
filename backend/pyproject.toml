@@ -1,0 +1,23 @@
+[tool.poetry]
+name = "ai-study-planner-backend"
+version = "0.1.0"
+description = "AI-driven Personalization System for Out-of-Class Study Planning"
+authors = ["C2SE.20 Team"]
+readme = "README.md"
+
+[tool.ruff]
+extend = "../ruff.toml"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+testpaths = ["tests"]

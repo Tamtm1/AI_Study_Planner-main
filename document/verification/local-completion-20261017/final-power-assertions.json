@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-10-17T22:34:07+07:00",
+  "assertions": [
+    "PreventUserIdleDisplaySleep    1",
+    "PreventSystemSleep             1",
+    "PreventUserIdleSystemSleep     1",
+    "pid 108(powerd): [0x00047f0600019fc4] 00:00:00 PreventUserIdleSystemSleep named: \"Powerd - Prevent sleep while display is on\"",
+    "pid 72574(caffeinate): [0x00047f0500019fbf] 00:00:00 PreventUserIdleSystemSleep named: \"caffeinate command-line tool\"",
+    "pid 72574(caffeinate): [0x00047f0500059fc0] 00:00:00 PreventUserIdleDisplaySleep named: \"caffeinate command-line tool\"",
+    "pid 72574(caffeinate): [0x00047f0500079fc1] 00:00:00 PreventSystemSleep named: \"caffeinate command-line tool\""
+  ],
+  "scope": "Temporary caffeinate command only; no permanent power setting changed"
+}

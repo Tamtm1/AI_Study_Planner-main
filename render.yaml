@@ -1,0 +1,52 @@
+services:
+  # Backend — FastAPI (Python 3.11) with Cloudflare D1
+  - type: web
+    name: ai-study-planner-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && pip install bcrypt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    healthCheckPath: /ready
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: APP_NAME
+        value: AI Study Planner
+      - key: APP_DEBUG
+        value: "false"
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATA_BACKEND
+        value: d1
+      - key: D1_ADAPTER_URL
+        sync: false
+      - key: D1_ADAPTER_SECRET
+        sync: false
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_TIMEOUT_SECONDS
+        value: "20"
+      - key: CORS_ORIGINS
+        value: '["https://aistudyplaner.online","https://ai-study-planner-2wk.pages.dev"]'
+      - key: FRONTEND_URL
+        value: https://aistudyplaner.online
+      - key: MAIL_BACKEND
+        value: disabled
+      - key: CLOUDINARY_CLOUD_NAME
+        value: dfcfksvyl
+      - key: CLOUDINARY_API_KEY
+        value: "136485191348511"
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: aistudyplanner

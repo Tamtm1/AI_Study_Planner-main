@@ -1,0 +1,24 @@
+
+> frontend@0.0.0 e2e
+> playwright test e2e/learning-review.spec.ts --workers=1 --output=/tmp/studyplanner-completion-20261017/review-artifacts-final
+
+
+Running 5 tests using 1 worker
+
+(node:50326) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › e2e/learning-review.spec.ts:14:1 › parent requests revision, child submits a new attempt and parent completes the rubric review (25.6s)
+(node:50355) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [mobile-chromium] › e2e/learning-review.spec.ts:14:1 › parent requests revision, child submits a new attempt and parent completes the rubric review (20.5s)
+(node:50377) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [desktop-firefox] › e2e/learning-review.spec.ts:14:1 › parent requests revision, child submits a new attempt and parent completes the rubric review (18.9s)
+(node:50398) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [desktop-webkit] › e2e/learning-review.spec.ts:14:1 › parent requests revision, child submits a new attempt and parent completes the rubric review (20.7s)
+(node:50436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [mobile-webkit] › e2e/learning-review.spec.ts:14:1 › parent requests revision, child submits a new attempt and parent completes the rubric review (19.9s)
+
+  5 passed (1.8m)

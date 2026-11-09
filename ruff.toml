@@ -1,0 +1,8 @@
+# Match .python-version and CI, including scripts outside backend/.
+target-version = "py311"
+line-length = 88
+src = ["backend"]
+
+[lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501"]

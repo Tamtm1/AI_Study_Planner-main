@@ -1,0 +1,15 @@
+
+> frontend@0.0.0 e2e
+> playwright test e2e/parent-planner.spec.ts --project=mobile-webkit --grep parent configures a plan --repeat-each=2 --trace=on --output=/tmp/studyplanner-ci-navigation-20261018/baseline-output
+
+
+Running 2 tests using 1 worker
+
+(node:6506) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [mobile-webkit] › e2e/parent-planner.spec.ts:67:1 › parent configures a plan, student completes a lesson, and parent sees progress (40.3s)
+(node:6572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [mobile-webkit] › e2e/parent-planner.spec.ts:67:1 › parent configures a plan, student completes a lesson, and parent sees progress (39.3s)
+
+  2 passed (1.4m)

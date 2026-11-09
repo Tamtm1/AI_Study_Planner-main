@@ -1,0 +1,34 @@
+
+> frontend@0.0.0 e2e
+> playwright test e2e/parent-planner.spec.ts e2e/workspace-ui.spec.ts --workers=1 --reporter=list --output=/tmp/studyplanner-ci-navigation-20261018/flows-final-output
+
+
+Running 15 tests using 1 worker
+
+(node:7545) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › e2e/parent-planner.spec.ts:68:1 › parent configures a plan, student completes a lesson, and parent sees progress (33.4s)
+  ✓   2 [desktop-chromium] › e2e/parent-planner.spec.ts:289:1 › parent selects the school branch and only sees its topics (7.4s)
+  ✓   3 [desktop-chromium] › e2e/workspace-ui.spec.ts:57:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (52.8s)
+(node:7693) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [mobile-chromium] › e2e/parent-planner.spec.ts:68:1 › parent configures a plan, student completes a lesson, and parent sees progress (34.2s)
+  ✓   5 [mobile-chromium] › e2e/parent-planner.spec.ts:289:1 › parent selects the school branch and only sees its topics (7.2s)
+  ✓   6 [mobile-chromium] › e2e/workspace-ui.spec.ts:57:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (52.7s)
+(node:7814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [desktop-firefox] › e2e/parent-planner.spec.ts:68:1 › parent configures a plan, student completes a lesson, and parent sees progress (33.7s)
+  ✓   8 [desktop-firefox] › e2e/parent-planner.spec.ts:289:1 › parent selects the school branch and only sees its topics (6.4s)
+  ✓   9 [desktop-firefox] › e2e/workspace-ui.spec.ts:57:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (48.6s)
+(node:7920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [desktop-webkit] › e2e/parent-planner.spec.ts:68:1 › parent configures a plan, student completes a lesson, and parent sees progress (31.1s)
+  ✓  11 [desktop-webkit] › e2e/parent-planner.spec.ts:289:1 › parent selects the school branch and only sees its topics (6.7s)
+  ✓  12 [desktop-webkit] › e2e/workspace-ui.spec.ts:57:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (43.1s)
+(node:7994) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [mobile-webkit] › e2e/parent-planner.spec.ts:68:1 › parent configures a plan, student completes a lesson, and parent sees progress (34.3s)
+  ✓  14 [mobile-webkit] › e2e/parent-planner.spec.ts:289:1 › parent selects the school branch and only sees its topics (7.0s)
+  ✓  15 [mobile-webkit] › e2e/workspace-ui.spec.ts:57:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (46.1s)
+
+  15 passed (7.5m)

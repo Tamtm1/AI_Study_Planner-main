@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "8751e503-72d0-5277-ba9b-035c0205630f",
+      "topic_id": "6ba62d51-ae03-5301-b8c3-018687bef817",
+      "code": "MATH6.AI_SETS",
+      "title": "Tập hợp các số tự nhiên theo điều kiện",
+      "estimated_minutes": 20,
+      "difficulty": 1,
+      "objectives": [
+        {
+          "key": "recognize",
+          "text": "Đọc kí hiệu thuộc và không thuộc; phân biệt số phần tử với tổng phần tử."
+        },
+        {
+          "key": "apply",
+          "text": "Liệt kê và đếm các số tự nhiên thỏa đồng thời điều kiện lớn hơn, nhỏ hơn và chẵn/lẻ."
+        }
+      ],
+      "prerequisites": [
+        "Đếm số tự nhiên, đọc điều kiện so sánh đơn giản"
+      ],
+      "blocks": [
+        {
+          "id": "block-1",
+          "type": "explanation",
+          "title": "Khái niệm cơ bản về tập hợp số tự nhiên và kí hiệu",
+          "body": "Tập hợp các số tự nhiên được kí hiệu là N, trong đó N = {0; 1; 2; 3; ...}. Một tập hợp được viết trong ngoặc nhọn, mỗi phần tử được liệt kê đúng một lần và thứ tự liệt kê không làm thay đổi tập hợp. Nếu a là một phần tử của tập hợp A, ta viết a thuộc A (a in A). Ngược lại, nếu a không phải là phần tử của A, ta viết a không thuộc A (a not in A). Điều kiện lớn hơn hoặc nhỏ hơn thông thường không bao gồm chính biên đó (ví dụ: nhỏ hơn 5 không bao gồm 5).",
+          "items": null,
+          "required": true
+        },
+        {
+          "id": "block-2",
+          "type": "worked_example",
+          "title": "Ví dụ về tập hợp số tự nhiên thỏa mãn điều kiện",
+          "body": "Xét tập hợp các số tự nhiên lớn hơn 2 và nhỏ hơn 6. Các số tự nhiên lớn hơn 2 và nhỏ hơn 5 (sửa thành 6 theo chuẩn là 3, 4, 5). Theo quy ước, tập hợp này là {3; 4; 5}. Tập hợp này có ba phần tử, và tổng các phần tử bằng 3 + 4 + 5 = 12.",
+          "items": null,
+          "required": true
+        },
+        {
+          "id": "block-3",
+          "type": "summary",
+          "title": "Tổng kết trọng tâm",
+          "body": "Cần ghi nhớ: Tập hợp N bắt đầu từ 0. Kí hiệu thuộc và không thuộc dùng để chỉ quan hệ giữa phần tử và tập hợp. Khi xác định tập hợp theo điều kiện lớn hơn/nhỏ hơn, chú ý không lấy các giá trị biên trừ khi đề bài cho phép rõ ràng.",
+          "items": null,
+          "required": true
+        }
+      ],
+      "questions": [
+        {
+          "id": "47d66639-8e48-5d0d-9668-1c487dae07f9",
+          "type": "single_choice",
+          "stage": "warmup",
+          "objective_key": "recognize",
+          "prompt": "Cho tập hợp N = {0; 1; 2; 3; ...}. Khẳng định nào sau đây đúng?",
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "0 không thuộc N"
+            },
+            {
+              "id": "opt_b",
+              "text": "0 thuộc N"
+            },
+            {
+              "id": "opt_c",
+              "text": "5 không thuộc N"
+            },
+            {
+              "id": "opt_d",
+              "text": "Tập hợp N không chứa số 0"
+            }
+          ],
+          "answer": "opt_b",
+          "explanation": "Theo quy ước, tập hợp số tự nhiên N bắt đầu từ 0, nên số 0 thuộc N.",
+          "hints": [
+            "Xem lại tập hợp N bắt đầu từ số mấy."
+          ],
+          "weight": 1.0,
+          "required": true,
+          "tolerance": 0.0,
+          "template": null
+        },
+        {
+          "id": "d34d3af4-113b-5120-9f5c-68e2a1ee0d7a",
+          "type": "single_choice",
+          "stage": "practice",
+          "objective_key": "recognize",
+          "prompt": "Cho tập hợp A = {3; 4; 5}. Kí hiệu nào sau đây diễn tả đúng số 4 là phần tử của tập hợp A?",
+          "options": [
+            {
+              "id": "opt_1",
+              "text": "4 không thuộc A"
+            },
+            {
+              "id": "opt_2",
+              "text": "4 thuộc A"
+            },
+            {
+              "id": "opt_3",
+              "text": "{4} thuộc A"
+            },
+            {
+              "id": "opt_4",
+              "text": "A thuộc 4"
+            }
+          ],
+          "answer": "opt_2",
+          "explanation": "Số 4 nằm trong tập hợp A nên ta dùng kí hiệu thuộc.",
+          "hints": [
+            "Sử dụng kí hiệu thuộc khi phần tử nằm trong tập hợp."
+          ],
+          "weight": 1.0,
+          "required": true,
+          "tolerance": 0.0,
+          "template": null
+        },
+        {
+          "id": "a2213fd6-ce04-5f9f-b276-5d32834484cd",
+          "type": "numeric",
+          "stage": "practice",
+          "objective_key": "apply",
+          "prompt": "Tính tổng tất cả các phần tử của tập hợp các số tự nhiên lớn hơn 2 và nhỏ hơn 6.",
+          "options": [],
+          "answer": 12,
+          "explanation": "Tập hợp các số tự nhiên lớn hơn 2 và nhỏ hơn 6 là {3; 4; 5}. Tổng các phần tử là 3 + 4 + 5 = 12.",
+          "hints": [
+            "Liệt kê các số tự nhiên lớn hơn 2 và nhỏ hơn 6 trước.",
+            "Cộng các số vừa tìm được lại."
+          ],
+          "weight": 1.0,
+          "required": true,
+          "tolerance": 0.0,
+          "template": null
+        },
+        {
+          "id": "b5b663a8-439e-5c31-8ddc-7d064028dd5d",
+          "type": "single_choice",
+          "stage": "exit",
+          "objective_key": "recognize",
+          "prompt": "Cho tập hợp M = {3; 4; 5}. Số phần tử của tập hợp M là bao nhiêu?",
+          "options": [
+            {
+              "id": "e_opt1",
+              "text": "2"
+            },
+            {
+              "id": "e_opt2",
+              "text": "3"
+            },
+            {
+              "id": "e_opt3",
+              "text": "4"
+            },
+            {
+              "id": "e_opt4",
+              "text": "12"
+            }
+          ],
+          "answer": "e_opt2",
+          "explanation": "Tập hợp M có các phần tử là 3, 4, 5. Vậy số phần tử là 3.",
+          "hints": [
+            "Đếm số lượng các phần tử được liệt kê trong ngoặc nhọn."
+          ],
+          "weight": 1.0,
+          "required": true,
+          "tolerance": 0.0,
+          "template": null
+        },
+        {
+          "id": "32812ba9-80f9-582b-b6f9-9a0f15a8a1d9",
+          "type": "numeric",
+          "stage": "exit",
+          "objective_key": "apply",
+          "prompt": "Cho tập hợp B gồm các số tự nhiên lớn hơn 2 và nhỏ hơn 6. Hỏi tập hợp B có bao nhiêu phần tử?",
+          "options": [],
+          "answer": 3,
+          "explanation": "Tập hợp B là {3; 4; 5}, có đúng 3 phần tử.",
+          "hints": [
+            "Liệt kê các số lớn hơn 2 và nhỏ hơn 6."
+          ],
+          "weight": 1.0,
+          "required": true,
+          "tolerance": 0.0,
+          "template": null
+        },
+        {
+          "id": "ffa56099-9c4e-56db-8754-bea491451b36",
+          "type": "single_choice",
+          "stage": "exit",
+          "objective_key": "apply",
+          "prompt": "Phát biểu nào sau đây đúng khi nói về điều kiện nhỏ hơn 5 trong tập hợp số tự nhiên?",
+          "options": [
+            {
+              "id": "ex_1",
+              "text": "Điều kiện nhỏ hơn 5 bao gồm cả số 5"
+            },
+            {
+              "id": "ex_2",
+              "text": "Điều kiện nhỏ hơn 5 không bao gồm số 5"
+            },
+            {
+              "id": "ex_3",
+              "text": "Số 0 không thỏa mãn điều kiện nhỏ hơn 5"
+            },
+            {
+              "id": "ex_4",
+              "text": "Tất cả các đáp án trên đều sai"
+            }
+          ],
+          "answer": "ex_2",
+          "explanation": "Theo quy ước, điều kiện nhỏ hơn 5 không bao gồm chính số 5.",
+          "hints": [
+            "Xem lại quy ước về điều kiện nhỏ hơn."
+          ],
+          "weight": 1.0,
+          "required": true,
+          "tolerance": 0.0,
+          "template": null
+        }
+      ],
+      "source_manifest": [
+        {
+          "title": "GDPT 2018 - TT 32/2018/TT-BGDĐT",
+          "url": "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf",
+          "section": "TT32, môn MATH, mục V, lớp 6; PDF trang 47",
+          "license": null
+        }
+      ],
+      "schema_version": 1,
+      "version": 1,
+      "status": "draft",
+      "origin": "gemini_draft:learning-authoring-v1",
+      "grade": 6,
+      "subject_code": "MATH",
+      "order_index": 1,
+      "completion_policy": "assessment_required"
+    }
+  ]
+}

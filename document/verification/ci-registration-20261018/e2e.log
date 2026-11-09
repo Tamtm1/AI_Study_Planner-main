@@ -1,0 +1,49 @@
+
+> frontend@0.0.0 e2e
+> playwright test e2e/auth-registration.spec.ts e2e/parent-planner.spec.ts e2e/reliability.spec.ts e2e/workspace-ui.spec.ts --workers=1 --output=/tmp/studyplanner-ci-register-20261018/final-auth-flows
+
+
+Running 30 tests using 1 worker
+
+(node:98980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › e2e/auth-registration.spec.ts:4:1 › registration recovers a lost profile read without creating the account twice (4.7s)
+  ✓   2 [desktop-chromium] › e2e/auth-registration.spec.ts:22:1 › an unavailable profile explains that the account exists and lets the parent log in (3.3s)
+  ✓   3 [desktop-chromium] › e2e/parent-planner.spec.ts:61:1 › parent configures a plan, student completes a lesson, and parent sees progress (31.5s)
+  ✓   4 [desktop-chromium] › e2e/parent-planner.spec.ts:282:1 › parent selects the school branch and only sees its topics (6.5s)
+  ✓   5 [desktop-chromium] › e2e/reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery (14.8s)
+  ✓   6 [desktop-chromium] › e2e/workspace-ui.spec.ts:56:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (51.7s)
+(node:99168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [mobile-chromium] › e2e/auth-registration.spec.ts:4:1 › registration recovers a lost profile read without creating the account twice (4.4s)
+  ✓   8 [mobile-chromium] › e2e/auth-registration.spec.ts:22:1 › an unavailable profile explains that the account exists and lets the parent log in (3.3s)
+  ✓   9 [mobile-chromium] › e2e/parent-planner.spec.ts:61:1 › parent configures a plan, student completes a lesson, and parent sees progress (37.0s)
+  ✓  10 [mobile-chromium] › e2e/parent-planner.spec.ts:282:1 › parent selects the school branch and only sees its topics (6.4s)
+  ✓  11 [mobile-chromium] › e2e/reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery (14.4s)
+  ✓  12 [mobile-chromium] › e2e/workspace-ui.spec.ts:56:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (55.7s)
+(node:99262) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [desktop-firefox] › e2e/auth-registration.spec.ts:4:1 › registration recovers a lost profile read without creating the account twice (3.4s)
+  ✓  14 [desktop-firefox] › e2e/auth-registration.spec.ts:22:1 › an unavailable profile explains that the account exists and lets the parent log in (2.4s)
+  ✓  15 [desktop-firefox] › e2e/parent-planner.spec.ts:61:1 › parent configures a plan, student completes a lesson, and parent sees progress (33.6s)
+  ✓  16 [desktop-firefox] › e2e/parent-planner.spec.ts:282:1 › parent selects the school branch and only sees its topics (5.5s)
+  ✓  17 [desktop-firefox] › e2e/reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery (11.7s)
+  ✓  18 [desktop-firefox] › e2e/workspace-ui.spec.ts:56:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (49.0s)
+(node:99367) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  19 [desktop-webkit] › e2e/auth-registration.spec.ts:4:1 › registration recovers a lost profile read without creating the account twice (4.6s)
+  ✓  20 [desktop-webkit] › e2e/auth-registration.spec.ts:22:1 › an unavailable profile explains that the account exists and lets the parent log in (3.2s)
+  ✓  21 [desktop-webkit] › e2e/parent-planner.spec.ts:61:1 › parent configures a plan, student completes a lesson, and parent sees progress (31.2s)
+  ✓  22 [desktop-webkit] › e2e/parent-planner.spec.ts:282:1 › parent selects the school branch and only sees its topics (5.8s)
+  ✓  23 [desktop-webkit] › e2e/reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery (13.2s)
+  ✓  24 [desktop-webkit] › e2e/workspace-ui.spec.ts:56:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (42.9s)
+(node:99455) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [mobile-webkit] › e2e/auth-registration.spec.ts:4:1 › registration recovers a lost profile read without creating the account twice (4.0s)
+  ✓  26 [mobile-webkit] › e2e/auth-registration.spec.ts:22:1 › an unavailable profile explains that the account exists and lets the parent log in (3.1s)
+  ✓  27 [mobile-webkit] › e2e/parent-planner.spec.ts:61:1 › parent configures a plan, student completes a lesson, and parent sees progress (36.8s)
+  ✓  28 [mobile-webkit] › e2e/parent-planner.spec.ts:282:1 › parent selects the school branch and only sees its topics (6.0s)
+  ✓  29 [mobile-webkit] › e2e/reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery (11.9s)
+  ✓  30 [mobile-webkit] › e2e/workspace-ui.spec.ts:56:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (47.1s)
+
+  30 passed (9.2m)

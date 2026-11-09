@@ -1,0 +1,21 @@
+{
+  "source": "pmset -g log",
+  "observed": [
+    {
+      "at": "2026-10-17T20:59:43+07:00",
+      "event": "Idle Sleep"
+    },
+    {
+      "at": "2026-10-17T21:00:23+07:00",
+      "event": "System Sleep",
+      "recorded_duration_seconds": 900
+    },
+    {
+      "at": "2026-10-17T21:16:10+07:00",
+      "event": "Maintenance Sleep",
+      "recorded_duration_seconds": 900
+    }
+  ],
+  "effect": "A failed browser matrix included a 180-second case lasting 15.7 minutes; not counted as passing evidence",
+  "final_run": "Temporary caffeinate -i scoped to the test command; no persistent power setting changed"
+}

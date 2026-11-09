@@ -1,0 +1,17 @@
+name: Frontend CI/CD - Cloudflare Pages
+
+# Manual deployment always deploys main after validation; no opt-in checkbox.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Frontend checks
+    uses: ./.github/workflows/frontend-checks.yml
+
+  deploy:
+    name: Deploy to Cloudflare Pages
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/deploy-pages.yml
+    secrets: inherit

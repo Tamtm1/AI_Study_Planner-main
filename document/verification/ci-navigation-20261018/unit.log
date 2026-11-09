@@ -1,0 +1,21 @@
+
+> frontend@0.0.0 test:unit
+> node --test test/*.test.mjs
+
+✔ 15 minutes of active reading with interaction is retained across bounded pulses (0.551375ms)
+✔ idle grace is finite; a background change during an in-flight pulse cannot count hidden time (0.101166ms)
+✔ long suspension is bounded, fractions are retained and backward clocks never subtract time (0.076625ms)
+✔ a profile read recovers once from a transport failure (304.347833ms)
+✔ profile HTTP errors, cancellations and programming errors are not retried (0.566875ms)
+✔ profile retries stop after the second transport failure (100.766542ms)
+✔ a transient refresh releases the cross-tab lock before one recovery attempt (102.234083ms)
+✔ HTTP failures, cancellation and programming errors are not retried (0.851834ms)
+✔ refresh stops after the second transport failure (101.034458ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 588.595125

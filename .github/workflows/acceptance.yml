@@ -1,0 +1,75 @@
+name: Optional browser and Compose acceptance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-e2e:
+    name: Browser E2E / ${{ matrix.project }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [desktop-chromium, mobile-chromium, desktop-firefox, desktop-webkit, mobile-webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the shared local and CI browser image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: frontend/Dockerfile.e2e
+          tags: ai-study-planner-e2e:ci
+          load: true
+          push: false
+          cache-from: type=gha,scope=studyplanner-e2e
+          cache-to: type=gha,mode=max,scope=studyplanner-e2e
+      - name: Run all browser cases with isolated D1 and production frontend
+        run: |
+          mkdir -p browser-artifacts
+          docker run --rm --init --shm-size=1g \
+            --name "studyplanner-e2e-${{ github.run_id }}-${{ strategy.job-index }}" \
+            --mount "type=bind,src=${{ github.workspace }}/browser-artifacts,dst=/artifacts" \
+            ai-study-planner-e2e:ci --project "${{ matrix.project }}"
+      - name: Upload browser results, failure screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-results-${{ matrix.project }}
+          path: browser-artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  compose-smoke:
+    name: Docker Compose → real D1 HTTP smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Prepare isolated local configuration
+        run: |
+          pip install httpx
+          python - <<'PY'
+          import secrets
+          from pathlib import Path
+          Path('.env.compose').write_text('SECRET_KEY=' + secrets.token_urlsafe(48) + '\nD1_ADAPTER_SECRET=' + secrets.token_urlsafe(48) + '\nGEMINI_API_KEY=\nLEARNING_CONTENT_PREVIEW=true\n')
+          PY
+      - name: Build and run all services
+        run: docker compose --env-file .env.compose up --build --wait --wait-timeout 180
+      - name: Exercise running HTTP API and frontend
+        run: |
+          curl --silent --show-error --fail http://127.0.0.1:5173/ > /dev/null
+          python scripts/smoke_learning.py --load --api-origin http://127.0.0.1:8000 --frontend-origin http://127.0.0.1:5173
+      - name: Show diagnostics on failure
+        if: failure()
+        run: docker compose --env-file .env.compose logs --tail 100
+      - name: Stop isolated containers
+        if: always()
+        run: docker compose --env-file .env.compose down --volumes
+

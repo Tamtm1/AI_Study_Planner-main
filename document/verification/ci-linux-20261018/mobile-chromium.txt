@@ -1,0 +1,212 @@
+
+[check] Validate GitHub Actions workflows
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.e2e
+#1 transferring dockerfile: 1.23kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm@sha256:0a310eeecf4e1f5a0743f9a6520c90c88d089c903ca5fd283f501e3a805f5f89
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-bookworm-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 235B done
+#4 DONE 0.0s
+
+#5 [stage-1  1/12] FROM docker.io/library/python:3.11-slim-bookworm@sha256:0a310eeecf4e1f5a0743f9a6520c90c88d089c903ca5fd283f501e3a805f5f89
+#5 resolve docker.io/library/python:3.11-slim-bookworm@sha256:0a310eeecf4e1f5a0743f9a6520c90c88d089c903ca5fd283f501e3a805f5f89 0.0s done
+#5 DONE 0.0s
+
+#6 [node 1/1] FROM docker.io/library/node:24-bookworm-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5
+#6 resolve docker.io/library/node:24-bookworm-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 51.73kB 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-1  6/12] COPY backend/requirements.txt backend/requirements.txt
+#8 CACHED
+
+#9 [stage-1 11/12] RUN npm ci --prefix cloudflare/d1-adapter --no-audit --no-fund
+#9 CACHED
+
+#10 [stage-1  2/12] COPY --from=node /usr/local/bin/node /usr/local/bin/node
+#10 CACHED
+
+#11 [stage-1  5/12] WORKDIR /workspace
+#11 CACHED
+
+#12 [stage-1  7/12] RUN pip install --no-cache-dir -r backend/requirements.txt
+#12 CACHED
+
+#13 [stage-1  9/12] RUN npm ci --prefix frontend --no-audit --no-fund     && frontend/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+#13 CACHED
+
+#14 [stage-1 10/12] COPY cloudflare/d1-adapter/package.json cloudflare/d1-adapter/package-lock.json cloudflare/d1-adapter/
+#14 CACHED
+
+#15 [stage-1  3/12] COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+#15 CACHED
+
+#16 [stage-1  4/12] RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm     && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+#16 CACHED
+
+#17 [stage-1  8/12] COPY frontend/package.json frontend/package-lock.json frontend/
+#17 CACHED
+
+#18 [stage-1 12/12] COPY . .
+#18 CACHED
+
+#19 exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:3bce3c67aaadc30e949724dcc68fc680b21abf382f23319b4c87550c22c315df done
+#19 exporting config sha256:cd32d065fe0f84a9493add93d9c9c4a3d7d382031ca9fe5f6ea865d6f59773c7 done
+#19 exporting attestation manifest sha256:58e94b9333003e07d8f5a0ce638fde9f1a54db3c9170394f8e821ffcb17f50b6 done
+#19 exporting manifest list sha256:7ac53d24d499eda4e7b92635343f66b5dcff84fe7ff0912e5ce941181299e24c done
+#19 naming to docker.io/library/ai-study-planner-e2e:local done
+#19 unpacking to docker.io/library/ai-study-planner-e2e:local done
+#19 DONE 0.1s
+
+[check] Apply all migrations to a fresh D1 local database
+
+[check] Validate and export learning content
+
+[check] Import learning content
+
+[check] Build the production frontend
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 3295 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                1.88 kB │ gzip:   0.71 kB
+dist/assets/AuthLayout-UJFa6UlZ.css            4.46 kB │ gzip:   1.33 kB
+dist/assets/index-Cp469ewF.css                66.72 kB │ gzip:  11.87 kB
+dist/assets/progressApi-Bdyw6b8U.js            0.22 kB │ gzip:   0.16 kB
+dist/assets/dashboardApi-DkrVQ8kr.js           0.23 kB │ gzip:   0.18 kB
+dist/assets/PageHeader-DebYstll.js             0.42 kB │ gzip:   0.24 kB
+dist/assets/SubjectBadge-BmSb6Ilx.js           0.43 kB │ gzip:   0.27 kB
+dist/assets/useVariants-B6H_jmS9.js            0.44 kB │ gzip:   0.30 kB
+dist/assets/StatCard-CQXpflSG.js               0.52 kB │ gzip:   0.27 kB
+dist/assets/useStudyWeek-DmWE6pxN.js           0.52 kB │ gzip:   0.36 kB
+dist/assets/tasksApi-U8ia9xuV.js               0.60 kB │ gzip:   0.27 kB
+dist/assets/studentsApi-CP1UqjmO.js            0.62 kB │ gzip:   0.25 kB
+dist/assets/rolldown-runtime-hePW80VL.js       0.71 kB │ gzip:   0.42 kB
+dist/assets/LeftOutlined-BBXkKXyw.js           0.74 kB │ gzip:   0.52 kB
+dist/assets/studyMethods-uYPXh-mW.js           0.74 kB │ gzip:   0.55 kB
+dist/assets/RightOutlined-J6tDF_o5.js          0.74 kB │ gzip:   0.52 kB
+dist/assets/CheckOutlined-CR-6pCde.js          0.75 kB │ gzip:   0.53 kB
+dist/assets/ArrowRightOutlined-BLXDuWee.js     0.79 kB │ gzip:   0.56 kB
+dist/assets/ThunderboltOutlined-Co-59rcx.js    0.82 kB │ gzip:   0.58 kB
+dist/assets/StatusBadge-CrbyMj9b.js            0.86 kB │ gzip:   0.51 kB
+dist/assets/MailOutlined-BAaz5uif.js           0.90 kB │ gzip:   0.60 kB
+dist/assets/LockOutlined-_7V2ImNl.js           0.90 kB │ gzip:   0.61 kB
+dist/assets/DeleteOutlined-DlbIM2nJ.js         0.90 kB │ gzip:   0.61 kB
+dist/assets/WeekNavigator-mCHNoeyD.js          0.91 kB │ gzip:   0.47 kB
+dist/assets/PlayCircleOutlined-yxlyo5Fi.js     0.91 kB │ gzip:   0.59 kB
+dist/assets/ClockCircleOutlined-Cq4CivTv.js    0.93 kB │ gzip:   0.60 kB
+dist/assets/EditOutlined-DMeX1tnh.js           0.96 kB │ gzip:   0.65 kB
+dist/assets/RobotOutlined-BtW3iGHZ.js          0.99 kB │ gzip:   0.64 kB
+dist/assets/week-Cog1qLQk.js                   1.21 kB │ gzip:   0.48 kB
+dist/assets/ReloadOutlined-AsqL1EuW.js         1.25 kB │ gzip:   0.77 kB
+dist/assets/EmptyState-CcAQV1x0.js             1.50 kB │ gzip:   0.94 kB
+dist/assets/learningApi-D6KCQP5c.js            1.51 kB │ gzip:   0.51 kB
+dist/assets/SubjectProgress-CxlI0sZ3.js        1.52 kB │ gzip:   0.81 kB
+dist/assets/SessionCard-BQpwh7Hj.js            1.60 kB │ gzip:   0.71 kB
+dist/assets/GoalsPage-wzBiccEg.js              1.64 kB │ gzip:   0.96 kB
+dist/assets/useBreakpoint-DUope176.js          1.77 kB │ gzip:   0.85 kB
+dist/assets/plannerInputsApi-D9_1GSog.js       1.87 kB │ gzip:   0.58 kB
+dist/assets/LoginPage-DDQUZxqt.js              1.96 kB │ gzip:   0.94 kB
+dist/assets/NotFoundPage-5rUMce89.js           2.02 kB │ gzip:   1.21 kB
+dist/assets/theme-KU2kInH-.js                  2.11 kB │ gzip:   1.02 kB
+dist/assets/ForgotPasswordPage-CIWANgUC.js     2.13 kB │ gzip:   1.11 kB
+dist/assets/KeyCode-Bm8t-2oB.js                2.17 kB │ gzip:   1.15 kB
+dist/assets/useAuth-C1ZGHBd_.js                2.30 kB │ gzip:   1.20 kB
+dist/assets/RegisterPage-B3WhyFrz.js           2.32 kB │ gzip:   1.14 kB
+dist/assets/SettingOutlined-D8v4TOA0.js        2.37 kB │ gzip:   1.23 kB
+dist/assets/useMutation-D3fR5JaH.js            2.38 kB │ gzip:   0.99 kB
+dist/assets/AuthLayout-BjHXHyBj.js             3.24 kB │ gzip:   1.81 kB
+dist/assets/CalendarPage-CM0ECXoe.js           3.52 kB │ gzip:   1.67 kB
+dist/assets/popconfirm-BE1pe3hg.js             3.54 kB │ gzip:   1.57 kB
+dist/assets/DownOutlined-DH2ZnKKl.js           3.62 kB │ gzip:   1.41 kB
+dist/assets/TimetablePage-CTSncnAq.js          3.91 kB │ gzip:   2.05 kB
+dist/assets/space-CRWfDscA.js                  5.67 kB │ gzip:   2.32 kB
+dist/assets/ProfilePage-DZ-INCzr.js            6.18 kB │ gzip:   2.77 kB
+dist/assets/es-D5PujH-z.js                     6.39 kB │ gzip:   2.57 kB
+dist/assets/alert-Cmgyfwdm.js                  6.41 kB │ gzip:   2.72 kB
+dist/assets/MobileTabSelect-CaY3i0_-.js        6.89 kB │ gzip:   2.88 kB
+dist/assets/dayjs.min-BwWoeqYR.js              7.18 kB │ gzip:   3.09 kB
+dist/assets/checkbox-FpJrqS36.js               7.42 kB │ gzip:   3.10 kB
+dist/assets/GoalsPanel-HuoqDEH6.js             8.45 kB │ gzip:   3.22 kB
+dist/assets/style-FffJE9er.js                  8.52 kB │ gzip:   3.38 kB
+dist/assets/CurriculumPage-Cse97-X3.js         8.84 kB │ gzip:   3.35 kB
+dist/assets/segmented-DU832q9G.js              9.61 kB │ gzip:   3.70 kB
+dist/assets/DashboardPage-CnH5CayQ.js          9.77 kB │ gzip:   4.01 kB
+dist/assets/StudyPlanPage-CRHPeBgB.js          9.81 kB │ gzip:   3.68 kB
+dist/assets/collapse-DJv3-t5o.js              10.04 kB │ gzip:   3.76 kB
+dist/assets/useLearningSession-Cp-M8h1H.js    10.43 kB │ gzip:   4.05 kB
+dist/assets/skeleton-CxFiUFOK.js              10.64 kB │ gzip:   3.77 kB
+dist/assets/subjectAppearance-CrisIP-X.js     12.90 kB │ gzip:   4.74 kB
+dist/assets/DashboardPage-DERMfvQc.js         13.06 kB │ gzip:   4.66 kB
+dist/assets/progress-0tGBefZX.js              14.85 kB │ gzip:   5.75 kB
+dist/assets/LoadingState-DhM7OEBr.js          16.73 kB │ gzip:   6.28 kB
+dist/assets/typography-bbkoppaK.js            19.80 kB │ gzip:   7.89 kB
+dist/assets/input-number-CO4UmObs.js          20.92 kB │ gzip:   7.60 kB
+dist/assets/TasksPage-CWPw1Zm1.js             23.27 kB │ gzip:   7.69 kB
+dist/assets/EllipsisOutlined-DPz05Ybp.js      23.50 kB │ gzip:   8.50 kB
+dist/assets/PomodoroDrawer-DpUJByNN.js        25.17 kB │ gzip:   9.84 kB
+dist/assets/form-C-4HVT5-.js                  28.75 kB │ gzip:  11.21 kB
+dist/assets/ResetPasswordPage-DScq6Hct.js     37.31 kB │ gzip:  12.19 kB
+dist/assets/LearningPage-DewDf4dK.js          38.24 kB │ gzip:  12.80 kB
+dist/assets/card-DR49RS87.js                  44.61 kB │ gzip:  13.63 kB
+dist/assets/StudentSetupPage-D936pYYe.js      46.07 kB │ gzip:  13.93 kB
+dist/assets/input-D_b57pLM.js                 46.72 kB │ gzip:  14.72 kB
+dist/assets/Modal-Dx6P5cmt.js                 73.71 kB │ gzip:  25.60 kB
+dist/assets/MonitorPage-D-YMcvsu.js          125.32 kB │ gzip:  39.24 kB
+dist/assets/axios-DQJsOyuG.js                173.17 kB │ gzip:  58.48 kB
+dist/assets/index-BYvLijSg.js                247.60 kB │ gzip:  79.61 kB
+dist/assets/authStore-DQZlQbR5.js            336.25 kB │ gzip: 110.25 kB
+
+✓ built in 543ms
+
+[check] Browser acceptance (Learning Engine enabled, no live Gemini calls)
+
+> frontend@0.0.0 e2e
+> playwright test --workers=1 --retries=0 --repeat-each=1 --output /artifacts/tests --project mobile-chromium
+
+
+Running 18 tests using 1 worker
+
+  ✓   1 [mobile-chromium] › e2e/auth-registration.spec.ts:4:1 › registration recovers a lost profile read without creating the account twice (3.2s)
+  ✓   2 [mobile-chromium] › e2e/auth-registration.spec.ts:22:1 › an unavailable profile explains that the account exists and lets the parent log in (2.8s)
+  ✓   3 [mobile-chromium] › e2e/learning-live.spec.ts:30:1 › real parent setup to student learning submission, evidence report, and preview content availability (15.7s)
+  ✓   4 [mobile-chromium] › e2e/learning-player.spec.ts:102:1 › complete guided learning, pin randomized questions, use fallback tutor and review real result UI in both themes (6.3s)
+  ✓   5 [mobile-chromium] › e2e/learning-player.spec.ts:153:1 › complete a learning session using keyboard controls (3.3s)
+  ✓   6 [mobile-chromium] › e2e/learning-player.spec.ts:189:1 › lost response is retried with same event, offline draft survives reload and conflict blocks further writes (5.1s)
+  ✓   7 [mobile-chromium] › e2e/learning-player.spec.ts:209:1 › second tab cannot overwrite an active learning session (2.6s)
+  ✓   8 [mobile-chromium] › e2e/learning-player.spec.ts:218:1 › submit two consecutive attempts without reloading; a lost submit response reuses its event (2.7s)
+  ✓   9 [mobile-chromium] › e2e/learning-player.spec.ts:243:1 › heartbeat estimates active foreground time and stops during idle and background (1.7s)
+  ✓  10 [mobile-chromium] › e2e/learning-review.spec.ts:14:1 › parent requests revision, child submits a new attempt and parent completes the rubric review (20.3s)
+  ✓  11 [mobile-chromium] › e2e/parent-planner.spec.ts:76:1 › parent configures a weekly plan and student sees the same scheduled lessons (23.4s)
+  ✓  12 [mobile-chromium] › e2e/parent-planner.spec.ts:229:1 › student completes a lesson and parent archives the plan with its progress preserved (18.1s)
+  ✓  13 [mobile-chromium] › e2e/parent-planner.spec.ts:330:1 › parent selects the school branch and only sees its topics (7.6s)
+  ✓  14 [mobile-chromium] › e2e/reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery (14.2s)
+  ✓  15 [mobile-chromium] › e2e/screenshots-showcase.spec.ts:27:1 › showcase uses supported routes and verified API data in both themes (26.6s)
+  ✓  16 [mobile-chromium] › e2e/setup-navigation.spec.ts:5:1 › setup navigation survives returning to the parent tab, theme changes, reload and viewport changes (13.8s)
+  ✓  17 [mobile-chromium] › e2e/workspace-ui.spec.ts:61:1 › parent pages, linked classes, goal lifecycle and student password recovery work with real data (23.0s)
+  ✓  18 [mobile-chromium] › e2e/workspace-ui.spec.ts:125:1 › student pages, skip flow, focus timer and selected-week parent reports work with real data (28.2s)
+
+  18 passed (3.8m)
+
+Report: /artifacts/results.json
+Summary: /artifacts/summary.json
+
+Local browser artifacts: /private/tmp/studyplanner-linux-ci-20261018/shared-matrix/mobile-chromium

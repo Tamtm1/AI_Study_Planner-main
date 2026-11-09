@@ -1,0 +1,11 @@
+name = "ai-study-planner"
+compatibility_date = "2026-09-20"
+
+# Cloudflare D1 Database Binding
+[[d1_databases]]
+binding = "DB"
+database_name = "study_planner_db"
+database_id = "e7dce4e1-c20e-4233-8095-be89d99aa0b1"
+
+# Cloudflare Pages configuration
+pages_build_output_dir = "frontend/dist"

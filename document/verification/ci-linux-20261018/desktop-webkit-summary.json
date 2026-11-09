@@ -1,0 +1,22 @@
+{
+  "exit_code": 0,
+  "project": "desktop-webkit",
+  "repeat": 1,
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+  "architecture": "aarch64",
+  "python": "3.11.17",
+  "duration_seconds": 474.82,
+  "playwright_stats": {
+    "startTime": "2026-10-18T11:04:38.483Z",
+    "duration": 423215.919,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "isolated_local_d1": true,
+  "gemini_live": false,
+  "quality_requested": false,
+  "quality_passed": false,
+  "services_stopped": true
+}

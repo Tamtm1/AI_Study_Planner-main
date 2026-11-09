@@ -1,0 +1,5 @@
+# Keep only the sanitized acceptance logs selected by the evidence collector.
+!local-completion-20261017/*.log
+!ci-registration-20261018/*.log
+!ci-dialogs-20261018/*.log
+!ci-navigation-20261018/*.log

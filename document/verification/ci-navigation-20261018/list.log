@@ -1,0 +1,86 @@
+
+> frontend@0.0.0 e2e
+> playwright test --list
+
+Listing tests:
+  [desktop-chromium] › auth-registration.spec.ts:4:1 › registration recovers a lost profile read without creating the account twice
+  [desktop-chromium] › auth-registration.spec.ts:22:1 › an unavailable profile explains that the account exists and lets the parent log in
+  [desktop-chromium] › learning-live.spec.ts:32:1 › real parent setup to student learning submission, evidence report, and preview content availability
+  [desktop-chromium] › learning-player.spec.ts:99:1 › complete guided learning, pin randomized questions, use fallback tutor and review real result UI in both themes
+  [desktop-chromium] › learning-player.spec.ts:130:1 › complete a learning session using keyboard controls
+  [desktop-chromium] › learning-player.spec.ts:166:1 › lost response is retried with same event, offline draft survives reload and conflict blocks further writes
+  [desktop-chromium] › learning-player.spec.ts:186:1 › second tab cannot overwrite an active learning session
+  [desktop-chromium] › learning-player.spec.ts:195:1 › submit two consecutive attempts without reloading; a lost submit response reuses its event
+  [desktop-chromium] › learning-player.spec.ts:220:1 › heartbeat estimates active foreground time and stops during idle and background
+  [desktop-chromium] › learning-review.spec.ts:14:1 › parent requests revision, child submits a new attempt and parent completes the rubric review
+  [desktop-chromium] › parent-planner.spec.ts:68:1 › parent configures a plan, student completes a lesson, and parent sees progress
+  [desktop-chromium] › parent-planner.spec.ts:289:1 › parent selects the school branch and only sees its topics
+  [desktop-chromium] › reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery
+  [desktop-chromium] › screenshots-showcase.spec.ts:27:1 › showcase uses supported routes and verified API data in both themes
+  [desktop-chromium] › setup-navigation.spec.ts:5:1 › setup navigation survives returning to the parent tab, theme changes, reload and viewport changes
+  [desktop-chromium] › workspace-ui.spec.ts:57:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work
+  [mobile-chromium] › auth-registration.spec.ts:4:1 › registration recovers a lost profile read without creating the account twice
+  [mobile-chromium] › auth-registration.spec.ts:22:1 › an unavailable profile explains that the account exists and lets the parent log in
+  [mobile-chromium] › learning-live.spec.ts:32:1 › real parent setup to student learning submission, evidence report, and preview content availability
+  [mobile-chromium] › learning-player.spec.ts:99:1 › complete guided learning, pin randomized questions, use fallback tutor and review real result UI in both themes
+  [mobile-chromium] › learning-player.spec.ts:130:1 › complete a learning session using keyboard controls
+  [mobile-chromium] › learning-player.spec.ts:166:1 › lost response is retried with same event, offline draft survives reload and conflict blocks further writes
+  [mobile-chromium] › learning-player.spec.ts:186:1 › second tab cannot overwrite an active learning session
+  [mobile-chromium] › learning-player.spec.ts:195:1 › submit two consecutive attempts without reloading; a lost submit response reuses its event
+  [mobile-chromium] › learning-player.spec.ts:220:1 › heartbeat estimates active foreground time and stops during idle and background
+  [mobile-chromium] › learning-review.spec.ts:14:1 › parent requests revision, child submits a new attempt and parent completes the rubric review
+  [mobile-chromium] › parent-planner.spec.ts:68:1 › parent configures a plan, student completes a lesson, and parent sees progress
+  [mobile-chromium] › parent-planner.spec.ts:289:1 › parent selects the school branch and only sees its topics
+  [mobile-chromium] › reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery
+  [mobile-chromium] › screenshots-showcase.spec.ts:27:1 › showcase uses supported routes and verified API data in both themes
+  [mobile-chromium] › setup-navigation.spec.ts:5:1 › setup navigation survives returning to the parent tab, theme changes, reload and viewport changes
+  [mobile-chromium] › workspace-ui.spec.ts:57:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work
+  [desktop-firefox] › auth-registration.spec.ts:4:1 › registration recovers a lost profile read without creating the account twice
+  [desktop-firefox] › auth-registration.spec.ts:22:1 › an unavailable profile explains that the account exists and lets the parent log in
+  [desktop-firefox] › learning-live.spec.ts:32:1 › real parent setup to student learning submission, evidence report, and preview content availability
+  [desktop-firefox] › learning-player.spec.ts:99:1 › complete guided learning, pin randomized questions, use fallback tutor and review real result UI in both themes
+  [desktop-firefox] › learning-player.spec.ts:130:1 › complete a learning session using keyboard controls
+  [desktop-firefox] › learning-player.spec.ts:166:1 › lost response is retried with same event, offline draft survives reload and conflict blocks further writes
+  [desktop-firefox] › learning-player.spec.ts:186:1 › second tab cannot overwrite an active learning session
+  [desktop-firefox] › learning-player.spec.ts:195:1 › submit two consecutive attempts without reloading; a lost submit response reuses its event
+  [desktop-firefox] › learning-player.spec.ts:220:1 › heartbeat estimates active foreground time and stops during idle and background
+  [desktop-firefox] › learning-review.spec.ts:14:1 › parent requests revision, child submits a new attempt and parent completes the rubric review
+  [desktop-firefox] › parent-planner.spec.ts:68:1 › parent configures a plan, student completes a lesson, and parent sees progress
+  [desktop-firefox] › parent-planner.spec.ts:289:1 › parent selects the school branch and only sees its topics
+  [desktop-firefox] › reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery
+  [desktop-firefox] › screenshots-showcase.spec.ts:27:1 › showcase uses supported routes and verified API data in both themes
+  [desktop-firefox] › setup-navigation.spec.ts:5:1 › setup navigation survives returning to the parent tab, theme changes, reload and viewport changes
+  [desktop-firefox] › workspace-ui.spec.ts:57:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work
+  [desktop-webkit] › auth-registration.spec.ts:4:1 › registration recovers a lost profile read without creating the account twice
+  [desktop-webkit] › auth-registration.spec.ts:22:1 › an unavailable profile explains that the account exists and lets the parent log in
+  [desktop-webkit] › learning-live.spec.ts:32:1 › real parent setup to student learning submission, evidence report, and preview content availability
+  [desktop-webkit] › learning-player.spec.ts:99:1 › complete guided learning, pin randomized questions, use fallback tutor and review real result UI in both themes
+  [desktop-webkit] › learning-player.spec.ts:130:1 › complete a learning session using keyboard controls
+  [desktop-webkit] › learning-player.spec.ts:166:1 › lost response is retried with same event, offline draft survives reload and conflict blocks further writes
+  [desktop-webkit] › learning-player.spec.ts:186:1 › second tab cannot overwrite an active learning session
+  [desktop-webkit] › learning-player.spec.ts:195:1 › submit two consecutive attempts without reloading; a lost submit response reuses its event
+  [desktop-webkit] › learning-player.spec.ts:220:1 › heartbeat estimates active foreground time and stops during idle and background
+  [desktop-webkit] › learning-review.spec.ts:14:1 › parent requests revision, child submits a new attempt and parent completes the rubric review
+  [desktop-webkit] › parent-planner.spec.ts:68:1 › parent configures a plan, student completes a lesson, and parent sees progress
+  [desktop-webkit] › parent-planner.spec.ts:289:1 › parent selects the school branch and only sees its topics
+  [desktop-webkit] › reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery
+  [desktop-webkit] › screenshots-showcase.spec.ts:27:1 › showcase uses supported routes and verified API data in both themes
+  [desktop-webkit] › setup-navigation.spec.ts:5:1 › setup navigation survives returning to the parent tab, theme changes, reload and viewport changes
+  [desktop-webkit] › workspace-ui.spec.ts:57:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work
+  [mobile-webkit] › auth-registration.spec.ts:4:1 › registration recovers a lost profile read without creating the account twice
+  [mobile-webkit] › auth-registration.spec.ts:22:1 › an unavailable profile explains that the account exists and lets the parent log in
+  [mobile-webkit] › learning-live.spec.ts:32:1 › real parent setup to student learning submission, evidence report, and preview content availability
+  [mobile-webkit] › learning-player.spec.ts:99:1 › complete guided learning, pin randomized questions, use fallback tutor and review real result UI in both themes
+  [mobile-webkit] › learning-player.spec.ts:130:1 › complete a learning session using keyboard controls
+  [mobile-webkit] › learning-player.spec.ts:166:1 › lost response is retried with same event, offline draft survives reload and conflict blocks further writes
+  [mobile-webkit] › learning-player.spec.ts:186:1 › second tab cannot overwrite an active learning session
+  [mobile-webkit] › learning-player.spec.ts:195:1 › submit two consecutive attempts without reloading; a lost submit response reuses its event
+  [mobile-webkit] › learning-player.spec.ts:220:1 › heartbeat estimates active foreground time and stops during idle and background
+  [mobile-webkit] › learning-review.spec.ts:14:1 › parent requests revision, child submits a new attempt and parent completes the rubric review
+  [mobile-webkit] › parent-planner.spec.ts:68:1 › parent configures a plan, student completes a lesson, and parent sees progress
+  [mobile-webkit] › parent-planner.spec.ts:289:1 › parent selects the school branch and only sees its topics
+  [mobile-webkit] › reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery
+  [mobile-webkit] › screenshots-showcase.spec.ts:27:1 › showcase uses supported routes and verified API data in both themes
+  [mobile-webkit] › setup-navigation.spec.ts:5:1 › setup navigation survives returning to the parent tab, theme changes, reload and viewport changes
+  [mobile-webkit] › workspace-ui.spec.ts:57:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work
+Total: 80 tests in 9 files

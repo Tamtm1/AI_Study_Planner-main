@@ -1,0 +1,64 @@
+{"math6_complete": 7, "required": 16, "week": "2030-01-07"}
+{"math6_complete": 10, "required": 16, "week": "2030-01-14"}
+{"math6_complete": 13, "required": 16, "week": "2030-01-21"}
+{"math6_complete": 14, "required": 16, "week": "2030-01-28"}
+{"math6_complete": 15, "required": 16, "week": "2030-02-04"}
+{"math6_complete": 16, "required": 16, "week": "2030-02-11"}
+{
+  "passed": true,
+  "transport": "FastAPI HTTP → Wrangler → D1",
+  "checks": 572,
+  "math6_units": 16,
+  "activity_units": 1,
+  "live_tutor_sources": [],
+  "weeks": [
+    {
+      "week": "2030-01-07",
+      "planned": 7,
+      "new_completed": 7
+    },
+    {
+      "week": "2030-01-14",
+      "planned": 7,
+      "new_completed": 3
+    },
+    {
+      "week": "2030-01-21",
+      "planned": 7,
+      "new_completed": 3
+    },
+    {
+      "week": "2030-01-28",
+      "planned": 7,
+      "new_completed": 1
+    },
+    {
+      "week": "2030-02-04",
+      "planned": 7,
+      "new_completed": 1
+    },
+    {
+      "week": "2030-02-11",
+      "planned": 7,
+      "new_completed": 1
+    }
+  ],
+  "ownership": "enforced",
+  "private_keys": "not exposed",
+  "local_concurrency": {
+    "reads": {
+      "requests": 16,
+      "concurrency": 16,
+      "p95_ms": 294.82,
+      "errors": 0
+    },
+    "submissions": {
+      "requests": 8,
+      "concurrency": 8,
+      "distinct_tasks": 8,
+      "p95_ms": 153.23,
+      "errors": 0
+    },
+    "abandon_retry": "original_grade_preserved"
+  }
+}

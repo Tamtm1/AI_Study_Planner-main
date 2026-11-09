@@ -1,0 +1,62 @@
+
+> test
+> node --test test/*.test.js
+
+{"event":"d1_command_failed","command":"/health","category":"database_error"}
+{"event":"d1_command_failed","command":"/health","category":"database_error"}
+{"event":"d1_command_failed","command":"/health","category":"no such column: source_reference"}
+✔ gateway rejects missing and incorrect shared secrets before reading D1 (41.178958ms)
+✔ health reports D1 readiness and rejects an unavailable database (4.4535ms)
+✔ health fails if the required migration or current schema is missing (50.461791ms)
+✔ all v2 banks score accepted and rejected responses and keep private keys out of presentations (187.730084ms)
+✔ published content requires hash-matched review; draft preview stays explicit (210.90475ms)
+✔ published and attempted preview versions cannot be rewritten (139.293459ms)
+✔ parents can read content and results but only the linked child can create or mutate attempts (123.347291ms)
+✔ concurrent starts share one fixed randomized question instance and one active attempt (132.439083ms)
+✔ response revision checks and event fingerprints prevent lost autosaves (78.380791ms)
+✔ exit ticket cannot request hints; static practice hint retries preserve the original level (75.030625ms)
+✔ mandatory content and responses block submission and legacy completion cannot bypass evidence (86.454791ms)
+✔ concurrent submit retries grade once, append one evidence per objective and finish the task atomically (88.622625ms)
+{"event":"d1_command_failed","command":"/internal/learning/submit","category":"database_error"}
+✔ a scoring transaction failure leaves the attempt editable and records no completion or mastery (71.921583ms)
+✔ repeating an easy session today cannot farm mastery; failed delayed reviews never confirm understanding (89.373417ms)
+✔ activity evidence records participation without an assessment score or academic mastery (66.895458ms)
+✔ Tutor reservations enforce attempt and family limits atomically and cache a completed output (66.065125ms)
+✔ deterministic scorer handles supported normalized answer types and leaves rubric answers ungraded (1.016125ms)
+✔ legacy confidence events cannot overwrite mastery derived from assessments (64.485875ms)
+✔ moving an interactive task rechecks subject density and minimum rest at the Worker (60.411417ms)
+✔ local day report correctly includes an evening UTC event after midnight in the student timezone (60.876ms)
+✔ approval promotes an exact draft hash and retirement hides it from new plans while preserving an existing attempt (67.851333ms)
+✔ a mixed rubric assessment stays provisional review and never writes deterministic mastery (78.730834ms)
+✔ heartbeat timing is bounded, idempotent, independent of answer revisions and excludes idle gaps (139.303959ms)
+✔ a short retry never overwrites original completed task minutes or history (65.065166ms)
+{"event":"d1_command_failed","command":"/internal/learning/review","category":"database_error"}
+✔ simultaneous parent reviews have one winner; an evidence failure rolls the review back (65.272458ms)
+✔ requesting revision retains answers and creates no mastery; the child starts a new immutable attempt (63.440917ms)
+✔ approved variants avoid recent repeats, rotate when exhausted and remain pinned on resume (85.403791ms)
+✔ skipping an active interactive session abandons it atomically and grants no mastery (63.361375ms)
+✔ abandoning a voluntary retry preserves the original graded result and completed task (59.425917ms)
+✔ five attempts per student local day cap retries while resume and a new day remain available (75.888625ms)
+✔ reset links are single-use and revoke every old session and access-token version (199.810875ms)
+✔ expired links and child self-recovery cannot change a password (82.65225ms)
+✔ password changes compare the old hash and serialize competing requests (112.529625ms)
+✔ starting a task after the snapshot rejects stale regeneration without changing either task (198.768834ms)
+✔ a changed daily limit rejects the old snapshot (78.849584ms)
+✔ fresh regeneration replaces pending work and retry is idempotent (123.693625ms)
+✔ D1 overlap guard rolls back all writes even if submitted revision is current (99.986333ms)
+✔ moving a session is idempotent and records a single parent event (206.02ms)
+✔ a student starting after the parent preview prevents the move (86.7265ms)
+✔ moving onto another session rolls back both task and history (99.672709ms)
+✔ only the linked parent can move or read move context (107.454417ms)
+✔ concurrent retries record one completion and apply mastery exactly once (201.740792ms)
+✔ different simultaneous completion events have one winner and one progress update (73.368083ms)
+✔ an event key cannot be reused for a different action (120.490667ms)
+✔ elapsed pending tasks become missed once, allow catch-up, and preserve missed history (108.246166ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2339.649042

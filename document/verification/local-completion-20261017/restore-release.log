@@ -1,0 +1,3 @@
+Exporting D1 local and comparing a disposable restored copy…
+D1 catalog: 449 source mappings match; 67 variants; scope/order/FK checks passed.
+D1 local restore passed: schema and content hashes match for 51 tables. Temporary copy removed.

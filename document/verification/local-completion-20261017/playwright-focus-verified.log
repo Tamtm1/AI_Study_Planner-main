@@ -1,0 +1,39 @@
+
+> frontend@0.0.0 e2e
+> playwright test e2e/learning-player.spec.ts e2e/learning-live.spec.ts --grep keyboard controls|real parent setup --workers=2 --output=/tmp/studyplanner-completion-20261017/playwright-focus-verified
+
+
+Running 10 tests using 2 workers
+
+(node:49483) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › e2e/learning-player.spec.ts:130:1 › complete a learning session using keyboard controls (4.0s)
+(node:49502) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop-chromium] › e2e/learning-live.spec.ts:32:1 › real parent setup to student learning submission, evidence report, and preview content availability (16.5s)
+(node:49578) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [mobile-chromium] › e2e/learning-live.spec.ts:32:1 › real parent setup to student learning submission, evidence report, and preview content availability (15.3s)
+(node:49585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [mobile-chromium] › e2e/learning-player.spec.ts:130:1 › complete a learning session using keyboard controls (4.0s)
+(node:49592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [desktop-firefox] › e2e/learning-player.spec.ts:130:1 › complete a learning session using keyboard controls (5.7s)
+(node:49750) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [desktop-firefox] › e2e/learning-live.spec.ts:32:1 › real parent setup to student learning submission, evidence report, and preview content availability (18.4s)
+(node:49807) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [desktop-webkit] › e2e/learning-player.spec.ts:130:1 › complete a learning session using keyboard controls (4.1s)
+(node:49827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [desktop-webkit] › e2e/learning-live.spec.ts:32:1 › real parent setup to student learning submission, evidence report, and preview content availability (16.1s)
+(node:49838) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [mobile-webkit] › e2e/learning-player.spec.ts:130:1 › complete a learning session using keyboard controls (3.8s)
+  ✓   9 [mobile-webkit] › e2e/learning-live.spec.ts:32:1 › real parent setup to student learning submission, evidence report, and preview content availability (13.0s)
+
+  10 passed (58.8s)

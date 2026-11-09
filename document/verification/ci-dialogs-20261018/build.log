@@ -1,0 +1,98 @@
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 3293 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                1.88 kB │ gzip:   0.71 kB
+dist/assets/AuthLayout-UJFa6UlZ.css            4.46 kB │ gzip:   1.33 kB
+dist/assets/index-Cg0Fd-wx.css                65.93 kB │ gzip:  11.70 kB
+dist/assets/progressApi-uGc09snk.js            0.22 kB │ gzip:   0.16 kB
+dist/assets/dashboardApi-KgRx1LIL.js           0.23 kB │ gzip:   0.18 kB
+dist/assets/PageHeader-DebYstll.js             0.42 kB │ gzip:   0.24 kB
+dist/assets/SubjectBadge-BmSb6Ilx.js           0.43 kB │ gzip:   0.27 kB
+dist/assets/useVariants-DO6M9lEx.js            0.44 kB │ gzip:   0.30 kB
+dist/assets/StatCard-CQXpflSG.js               0.52 kB │ gzip:   0.27 kB
+dist/assets/useStudyWeek-4qv0O4UW.js           0.52 kB │ gzip:   0.36 kB
+dist/assets/tasksApi-B3xB7WnY.js               0.60 kB │ gzip:   0.27 kB
+dist/assets/studentsApi-BisZRLO4.js            0.62 kB │ gzip:   0.25 kB
+dist/assets/rolldown-runtime-hePW80VL.js       0.71 kB │ gzip:   0.42 kB
+dist/assets/LeftOutlined-BBXkKXyw.js           0.74 kB │ gzip:   0.52 kB
+dist/assets/studyMethods-uYPXh-mW.js           0.74 kB │ gzip:   0.55 kB
+dist/assets/RightOutlined-J6tDF_o5.js          0.74 kB │ gzip:   0.52 kB
+dist/assets/CheckOutlined-CR-6pCde.js          0.75 kB │ gzip:   0.53 kB
+dist/assets/ArrowRightOutlined-BLXDuWee.js     0.79 kB │ gzip:   0.56 kB
+dist/assets/ThunderboltOutlined-Co-59rcx.js    0.82 kB │ gzip:   0.58 kB
+dist/assets/StatusBadge-TeIKAdsr.js            0.86 kB │ gzip:   0.51 kB
+dist/assets/MailOutlined-BAaz5uif.js           0.90 kB │ gzip:   0.60 kB
+dist/assets/LockOutlined-_7V2ImNl.js           0.90 kB │ gzip:   0.61 kB
+dist/assets/DeleteOutlined-DlbIM2nJ.js         0.90 kB │ gzip:   0.61 kB
+dist/assets/WeekNavigator-CdsRcuCw.js          0.91 kB │ gzip:   0.47 kB
+dist/assets/PlayCircleOutlined-yxlyo5Fi.js     0.91 kB │ gzip:   0.59 kB
+dist/assets/ClockCircleOutlined-Cq4CivTv.js    0.93 kB │ gzip:   0.60 kB
+dist/assets/EditOutlined-DMeX1tnh.js           0.96 kB │ gzip:   0.65 kB
+dist/assets/RobotOutlined-BtW3iGHZ.js          0.99 kB │ gzip:   0.64 kB
+dist/assets/week-Cog1qLQk.js                   1.21 kB │ gzip:   0.48 kB
+dist/assets/ReloadOutlined-AsqL1EuW.js         1.25 kB │ gzip:   0.77 kB
+dist/assets/EmptyState-CcAQV1x0.js             1.50 kB │ gzip:   0.94 kB
+dist/assets/learningApi-BfIONp2C.js            1.51 kB │ gzip:   0.51 kB
+dist/assets/SubjectProgress-Djd-2BfT.js        1.52 kB │ gzip:   0.81 kB
+dist/assets/SessionCard-Bnu6u5Pu.js            1.60 kB │ gzip:   0.71 kB
+dist/assets/GoalsPage-Dm4AULL4.js              1.64 kB │ gzip:   0.96 kB
+dist/assets/useBreakpoint-DUope176.js          1.77 kB │ gzip:   0.85 kB
+dist/assets/plannerInputsApi-Bit1jXzM.js       1.87 kB │ gzip:   0.59 kB
+dist/assets/LoginPage-oJq9J0Z5.js              1.96 kB │ gzip:   0.94 kB
+dist/assets/NotFoundPage-BvnVygte.js           2.02 kB │ gzip:   1.21 kB
+dist/assets/theme-KU2kInH-.js                  2.11 kB │ gzip:   1.02 kB
+dist/assets/ForgotPasswordPage-BF8Tf1xP.js     2.13 kB │ gzip:   1.11 kB
+dist/assets/KeyCode-Bm8t-2oB.js                2.17 kB │ gzip:   1.15 kB
+dist/assets/useAuth-Sr_v0ef3.js                2.30 kB │ gzip:   1.20 kB
+dist/assets/RegisterPage-D_LlivoI.js           2.32 kB │ gzip:   1.14 kB
+dist/assets/SettingOutlined-D8v4TOA0.js        2.37 kB │ gzip:   1.23 kB
+dist/assets/useMutation-CEmCwBgV.js            2.38 kB │ gzip:   0.99 kB
+dist/assets/AuthLayout-Ca8bPl9x.js             3.24 kB │ gzip:   1.81 kB
+dist/assets/CalendarPage-CbuyMqUI.js           3.52 kB │ gzip:   1.67 kB
+dist/assets/popconfirm-DvalUezn.js             3.54 kB │ gzip:   1.57 kB
+dist/assets/DownOutlined-vsEkQzYO.js           3.62 kB │ gzip:   1.41 kB
+dist/assets/TimetablePage-8xSJKgZU.js          3.95 kB │ gzip:   2.04 kB
+dist/assets/space-CRWfDscA.js                  5.67 kB │ gzip:   2.32 kB
+dist/assets/ProfilePage-DJBr3cfi.js            6.18 kB │ gzip:   2.77 kB
+dist/assets/es-DoGYg14c.js                     6.39 kB │ gzip:   2.57 kB
+dist/assets/alert-BeRBRjEJ.js                  6.41 kB │ gzip:   2.72 kB
+dist/assets/SchedulePanel-B1OuMppv.js          6.44 kB │ gzip:   2.72 kB
+dist/assets/dayjs.min-BwWoeqYR.js              7.18 kB │ gzip:   3.09 kB
+dist/assets/checkbox-Dh3yhWBV.js               7.42 kB │ gzip:   3.10 kB
+dist/assets/GoalsPanel-BrBAO7Qj.js             8.45 kB │ gzip:   3.21 kB
+dist/assets/style-CTY_zpiv.js                  8.52 kB │ gzip:   3.38 kB
+dist/assets/CurriculumPage-Bsr8g1zW.js         8.84 kB │ gzip:   3.34 kB
+dist/assets/segmented-tA-vt5M8.js              9.61 kB │ gzip:   3.70 kB
+dist/assets/DashboardPage-DekPJNaA.js          9.77 kB │ gzip:   4.01 kB
+dist/assets/StudyPlanPage-BrFT8R2A.js          9.81 kB │ gzip:   3.67 kB
+dist/assets/collapse-3gTlhXnk.js              10.04 kB │ gzip:   3.76 kB
+dist/assets/useLearningSession-BScFNM_K.js    10.43 kB │ gzip:   4.05 kB
+dist/assets/skeleton-DjmMhUBK.js              10.64 kB │ gzip:   3.77 kB
+dist/assets/subjectAppearance-CrisIP-X.js     12.90 kB │ gzip:   4.74 kB
+dist/assets/DashboardPage-MeSkNLpY.js         13.06 kB │ gzip:   4.66 kB
+dist/assets/progress-DHi_ea8R.js              14.85 kB │ gzip:   5.75 kB
+dist/assets/LoadingState-DtJ1uk7Y.js          16.73 kB │ gzip:   6.28 kB
+dist/assets/typography-DgrvXdlq.js            19.80 kB │ gzip:   7.89 kB
+dist/assets/input-number-03Ri8iV0.js          20.92 kB │ gzip:   7.60 kB
+dist/assets/TasksPage-HnvTT2Sw.js             23.27 kB │ gzip:   7.69 kB
+dist/assets/EllipsisOutlined-NRP-FER0.js      23.50 kB │ gzip:   8.50 kB
+dist/assets/PomodoroDrawer-DkZGncmU.js        25.17 kB │ gzip:   9.84 kB
+dist/assets/form-DIkFLFOs.js                  28.75 kB │ gzip:  11.21 kB
+dist/assets/ResetPasswordPage-CZFco9bK.js     37.31 kB │ gzip:  12.19 kB
+dist/assets/LearningPage-BM91bTRs.js          38.08 kB │ gzip:  12.75 kB
+dist/assets/card-Bu1A3ds-.js                  44.61 kB │ gzip:  13.63 kB
+dist/assets/StudentSetupPage-BpqEQVbS.js      46.23 kB │ gzip:  13.93 kB
+dist/assets/input-TO0mPeZo.js                 46.72 kB │ gzip:  14.72 kB
+dist/assets/modal-58enYWpZ.js                 72.81 kB │ gzip:  25.27 kB
+dist/assets/MonitorPage-BgJFdWSU.js          125.32 kB │ gzip:  39.23 kB
+dist/assets/axios-DDYv9OTJ.js                173.17 kB │ gzip:  58.47 kB
+dist/assets/index-BcxjYgvF.js                247.60 kB │ gzip:  79.61 kB
+dist/assets/authStore-DQZlQbR5.js            336.25 kB │ gzip: 110.25 kB
+
+✓ built in 514ms

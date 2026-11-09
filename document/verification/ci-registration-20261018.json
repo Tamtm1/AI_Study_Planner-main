@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-18T12:49:08.383535+07:00",
+  "status": "targeted_local_auth_gates_passed_hosted_ci_unverified",
+  "base_commit": "93afc645171d4b784bcb67ec1c8a59f86bdf072c",
+  "source_files": {
+    "frontend/e2e/auth-registration.spec.ts": "88389b5e69819e3e1e17a9660218b86b4ba6f0a1ef5dfd66b348bbc12438b768",
+    "frontend/e2e/helpers/registration.ts": "d71c3d9ccb1f22784d881faca21fff80782b1333af406a9f279b8e639b94dda2",
+    "frontend/e2e/parent-planner.spec.ts": "0031061dd0e8c63b1b229fcfe7b66dcfccd6f9ff29bfbbfc08738ef48331d41d",
+    "frontend/src/features/auth/api/authApi.ts": "186f6b28bb59f616a6eab908f62c01a38982e1e2b0fac0caed128b2d7c7e8966",
+    "frontend/src/features/auth/components/RegisterForm.tsx": "a02d44f84f482b5747d6cdfba7ed4d2c4063b7b5055e2a4a71ad928ec516e15c",
+    "frontend/src/features/auth/hooks/useAuth.ts": "f6218c6c19cebfa0d84722dfcde4d96bf7052c8f963285e7f20683ccaa3879f3",
+    "frontend/src/lib/retryRead.ts": "1ff03a0d096eec56c854e6b311b45dbcf09f174581630ea9dc44cbe6abb66591",
+    "frontend/test/retryRead.test.mjs": "2c611e1f8d74f4ef84777804bedebb45e9fa005432bbed7a74881cb5f9114f55"
+  },
+  "source_unchanged_during_run": true,
+  "checks": {
+    "frontend_unit_passed": 9,
+    "frontend_lint": "passed",
+    "typescript_vite_build": "passed",
+    "ruff_ci_command": "passed",
+    "playwright": {
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "workers": 1,
+      "duration": "9.2m",
+      "projects": [
+        "desktop-chromium",
+        "mobile-chromium",
+        "desktop-firefox",
+        "desktop-webkit",
+        "mobile-webkit"
+      ],
+      "files": [
+        "auth-registration.spec.ts",
+        "parent-planner.spec.ts",
+        "reliability.spec.ts",
+        "workspace-ui.spec.ts"
+      ]
+    }
+  },
+  "reproduction_before": {
+    "normal_registrations_passed": 4,
+    "registration_post_status": 201,
+    "fault": "first GET /api/v1/auth/me aborted",
+    "result": "stuck_on_register_in_mobile_webkit"
+  },
+  "not_verified": [
+    "exact cause of the reported GitHub run without its trace",
+    "hosted CI on this patch",
+    "full 75-case suite on this patch"
+  ],
+  "cleanup": {
+    "owned_test_ports_open": {
+      "5195": false,
+      "8031": false,
+      "8811": false
+    },
+    "test_state_retained": true
+  },
+  "artifacts_sha256": {
+    "document/verification/ci-registration-20261018/reproduction-before.log": "fae17fabdf6b35005788e524902687a05aae72d9b6b11380708169476fea5f7f",
+    "document/verification/ci-registration-20261018/e2e.log": "e3e7096f08b28f2c77b93b4b2c14eb67b5683679e850e0f139a5da8f69136ca2",
+    "document/verification/ci-registration-20261018/unit.log": "461c3b889160035f0d553b0ab684c664473fa6a4d7bbdb6c2c618eb097c1a928",
+    "document/verification/ci-registration-20261018/lint.log": "a158119ae505ca8b2400122fd9341710f7cf751fe0d558c8cb5049990f44ffce",
+    "document/verification/ci-registration-20261018/build.log": "03522e1e580813ff05c4466229c91c7126d7cad1803a332a690ad11812de0c3b",
+    "document/verification/ci-registration-20261018/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  }
+}

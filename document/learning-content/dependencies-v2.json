@@ -1,0 +1,261 @@
+{
+  "policy": "Explicit same-grade dependencies; absence means no mandatory dependency in this release, not catalog-order chaining.",
+  "edges": [
+    {
+      "unit": "MATH6.POWERS",
+      "prerequisite": "MATH6.OPERATIONS",
+      "rationale": "Bài Lũy thừa với số mũ tự nhiên sử dụng kiến thức/cách làm của bài Thứ tự thực hiện phép tính.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "MATH6.DIVISIBILITY",
+      "prerequisite": "MATH6.OPERATIONS",
+      "rationale": "Bài Dấu hiệu chia hết cho 2, 3, 5 và 9 sử dụng kiến thức/cách làm của bài Thứ tự thực hiện phép tính.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "MATH6.PRIMES",
+      "prerequisite": "MATH6.DIVISIBILITY",
+      "rationale": "Bài Số nguyên tố và phân tích thừa số nguyên tố sử dụng kiến thức/cách làm của bài Dấu hiệu chia hết cho 2, 3, 5 và 9.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "MATH6.GCD_LCM",
+      "prerequisite": "MATH6.PRIMES",
+      "rationale": "Bài Ước chung lớn nhất và bội chung nhỏ nhất sử dụng kiến thức/cách làm của bài Số nguyên tố và phân tích thừa số nguyên tố.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "MATH6.INTEGER_ADD",
+      "prerequisite": "MATH6.INTEGER_ORDER",
+      "rationale": "Bài Cộng và trừ số nguyên sử dụng kiến thức/cách làm của bài Số nguyên âm và thứ tự trên trục số.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "MATH6.INTEGER_MULTIPLY",
+      "prerequisite": "MATH6.INTEGER_ADD",
+      "rationale": "Bài Nhân và chia số nguyên sử dụng kiến thức/cách làm của bài Cộng và trừ số nguyên.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "MATH6.FRACTIONS",
+      "prerequisite": "MATH6.GCD_LCM",
+      "rationale": "Bài Phân số bằng nhau và phép tính sử dụng kiến thức/cách làm của bài Ước chung lớn nhất và bội chung nhỏ nhất.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "MATH6.DECIMALS_RATIOS",
+      "prerequisite": "MATH6.FRACTIONS",
+      "rationale": "Bài Tính với số thập phân và phần trăm sử dụng kiến thức/cách làm của bài Phân số bằng nhau và phép tính.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_MATH_7_83D741FB58555794AAF41F8C07F7462B",
+      "prerequisite": "MATH7.RATIONAL",
+      "rationale": "Bài Tỉ lệ thức và đại lượng tỉ lệ sử dụng kiến thức/cách làm của bài Cộng và so sánh phân số hữu tỉ.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_MATH_7_369C589978B559CDB9473A71C67F86CF",
+      "prerequisite": "MATH7.RATIONAL",
+      "rationale": "Bài Số thực và căn bậc hai số học sử dụng kiến thức/cách làm của bài Cộng và so sánh phân số hữu tỉ.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_MATH_7_2628F0665F84543B9E4E7378A783D0D7",
+      "prerequisite": "MATH7.RATIONAL",
+      "rationale": "Bài Biểu thức đại số và đa thức một biến sử dụng kiến thức/cách làm của bài Cộng và so sánh phân số hữu tỉ.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_MATH_7_1E23E5E6C3105F03A857A8D8383DB082",
+      "prerequisite": "GEN_MATH_7_EF612FF933975E83A19A45DB159C707B",
+      "rationale": "Bài Tam giác và các trường hợp bằng nhau sử dụng kiến thức/cách làm của bài Góc, đường thẳng song song và chứng minh hình học cơ bản.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_MATH_8_C66A8742ED485676BCEBD9E6DDE0E5FE",
+      "prerequisite": "MATH8.LIKE_TERMS",
+      "rationale": "Bài Hằng đẳng thức và phân tích đa thức thành nhân tử sử dụng kiến thức/cách làm của bài Thu gọn các hạng tử đồng dạng.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_MATH_8_9D7F9B8E653E5DE8B7329B23FB9BA8F5",
+      "prerequisite": "GEN_MATH_8_C66A8742ED485676BCEBD9E6DDE0E5FE",
+      "rationale": "Bài Phân thức đại số lớp 8 sử dụng kiến thức/cách làm của bài Hằng đẳng thức và phân tích đa thức thành nhân tử.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_MATH_8_7AE7FB63F1CD5A6983B790F37A741D7B",
+      "prerequisite": "MATH8.LIKE_TERMS",
+      "rationale": "Bài Phương Trình Bậc Nhất Một Ân sử dụng kiến thức/cách làm của bài Thu gọn các hạng tử đồng dạng.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_MATH_8_71C15AD40BA851CA940ACDCE0005696B",
+      "prerequisite": "GEN_MATH_8_7AE7FB63F1CD5A6983B790F37A741D7B",
+      "rationale": "Bài Ham so bac nhat va do thi sử dụng kiến thức/cách làm của bài Phương Trình Bậc Nhất Một Ân.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_MATH_9_9AE02917CCD855B0A1A477E96D6EFBA1",
+      "prerequisite": "MATH9.ROOTS",
+      "rationale": "Bài Phương trình bậc hai và định lí Viète sử dụng kiến thức/cách làm của bài Căn bậc hai số học và điều kiện xác định.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_MATH_9_451838FA61FB5C5DB565722400FE6C7E",
+      "prerequisite": "MATH9.ROOTS",
+      "rationale": "Bài Hàm số bậc hai y = ax² và đồ thị sử dụng kiến thức/cách làm của bài Căn bậc hai số học và điều kiện xác định.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/Data/hcmedu/ththuankieu/2022_12/3ctgdpt-2018-mon-toan_2012202293631.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_SCIENCE_6_53434906000050008000000000000005",
+      "prerequisite": "GEN_SCIENCE_6_53434906000050008000000000000002",
+      "rationale": "Bài Hỗn hợp, dung dịch và tách chất sử dụng kiến thức/cách làm của bài Các thể của chất và sự chuyển thể.",
+      "source_urls": [
+        "https://filethcs.hcm.shieldix.app/data/hcmedu/thcslamsonq6/2019_3/11_ctkhoa_hoc_tu_nhien_26320197.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_SCIENCE_6_53434906000050008000000000000007",
+      "prerequisite": "GEN_SCIENCE_6_53434906000050008000000000000006",
+      "rationale": "Bài Đa dạng sinh vật và phân loại sử dụng kiến thức/cách làm của bài Tế bào và tổ chức cơ thể sống.",
+      "source_urls": [
+        "https://filethcs.hcm.shieldix.app/data/hcmedu/thcslamsonq6/2019_3/11_ctkhoa_hoc_tu_nhien_26320197.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_SCIENCE_7_53434907000050008000000000000003",
+      "prerequisite": "SCIENCE7.ATOM",
+      "rationale": "Bài Phân tử, liên kết và công thức hóa học sử dụng kiến thức/cách làm của bài Nguyên tử và số proton.",
+      "source_urls": [
+        "https://filethcs.hcm.shieldix.app/data/hcmedu/thcslamsonq6/2019_3/11_ctkhoa_hoc_tu_nhien_26320197.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_SCIENCE_8_53434908000050008000000000000002",
+      "prerequisite": "SCIENCE8.CHEMICAL_SAFETY",
+      "rationale": "Bài Phản ứng và phương trình hóa học lớp 8 sử dụng kiến thức/cách làm của bài Đọc nhãn và xử lí tình huống an toàn.",
+      "source_urls": [
+        "https://filethcs.hcm.shieldix.app/data/hcmedu/thcslamsonq6/2019_3/11_ctkhoa_hoc_tu_nhien_26320197.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_SCIENCE_8_53434908000050008000000000000003",
+      "prerequisite": "GEN_SCIENCE_8_53434908000050008000000000000002",
+      "rationale": "Bài Mol, tính theo phương trình và dung dịch sử dụng kiến thức/cách làm của bài Phản ứng và phương trình hóa học lớp 8.",
+      "source_urls": [
+        "https://filethcs.hcm.shieldix.app/data/hcmedu/thcslamsonq6/2019_3/11_ctkhoa_hoc_tu_nhien_26320197.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_SCIENCE_8_53434908000050008000000000000007",
+      "prerequisite": "SCIENCE8.CHEMICAL_SAFETY",
+      "rationale": "Bài Dòng điện và mạch điện đơn giản sử dụng kiến thức/cách làm của bài Đọc nhãn và xử lí tình huống an toàn.",
+      "source_urls": [
+        "https://filethcs.hcm.shieldix.app/data/hcmedu/thcslamsonq6/2019_3/11_ctkhoa_hoc_tu_nhien_26320197.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_SCIENCE_9_53434909000050008000000000000007",
+      "prerequisite": "GEN_SCIENCE_9_53434909000050008000000000000006",
+      "rationale": "Bài Ethylic alcohol và acetic acid sử dụng kiến thức/cách làm của bài Hydrocarbon và nhiên liệu.",
+      "source_urls": [
+        "https://filethcs.hcm.shieldix.app/data/hcmedu/thcslamsonq6/2019_3/11_ctkhoa_hoc_tu_nhien_26320197.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_SCIENCE_9_53434909000050008000000000000011",
+      "prerequisite": "GEN_SCIENCE_9_53434909000050008000000000000010",
+      "rationale": "Bài Nhiễm sắc thể và phân bào sử dụng kiến thức/cách làm của bài DNA, RNA và từ gene đến tính trạng.",
+      "source_urls": [
+        "https://filethcs.hcm.shieldix.app/data/hcmedu/thcslamsonq6/2019_3/11_ctkhoa_hoc_tu_nhien_26320197.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_SCIENCE_9_53434909000050008000000000000012",
+      "prerequisite": "GEN_SCIENCE_9_53434909000050008000000000000011",
+      "rationale": "Bài Di truyền ở người và công nghệ di truyền sử dụng kiến thức/cách làm của bài Nhiễm sắc thể và phân bào.",
+      "source_urls": [
+        "https://filethcs.hcm.shieldix.app/data/hcmedu/thcslamsonq6/2019_3/11_ctkhoa_hoc_tu_nhien_26320197.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_INFORMATICS_6_494E4606000050008000000000000002",
+      "prerequisite": "INFORMATICS6.DATA",
+      "rationale": "Bài Biểu diễn và lưu trữ dữ liệu trong máy tính sử dụng kiến thức/cách làm của bài Phân biệt dữ liệu và thông tin.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/data/hcmedu/thleductho/attachments/2019_8/16_cttin_hoc_18201919.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_INFORMATICS_6_494E4606000050008000000000000004",
+      "prerequisite": "GEN_INFORMATICS_6_494E4606000050008000000000000003",
+      "rationale": "Bài Web, tìm kiếm và thư điện tử sử dụng kiến thức/cách làm của bài Mạng máy tính và Internet.",
+      "source_urls": [
+        "https://fileth.hcm.shieldix.app/data/hcmedu/thleductho/attachments/2019_8/16_cttin_hoc_18201919.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_TECHNOLOGY_6_BEBA51CC29A25D598E09EF5AF60D9632",
+      "prerequisite": "GEN_TECHNOLOGY_6_BA442E7157045FE1B713B92D87459D7F",
+      "rationale": "Bài Chế biến thực phẩm an toàn không dùng nhiệt sử dụng kiến thức/cách làm của bài Dinh dưỡng và bảo quản thực phẩm lớp 6.",
+      "source_urls": [
+        "https://storage-edu.vnpt.vn/edu-vtu/4803/2023/Thongtu32/7.-chuong-trinh-mon-cong-nghe.pdf"
+      ]
+    },
+    {
+      "unit": "GEN_TECHNOLOGY_8_7ABF60064CC25CC8A189DA8DA2A5A292",
+      "prerequisite": "GEN_TECHNOLOGY_8_4937E341DA5550588A4A91BD457668ED",
+      "rationale": "Bài Mạch điện và điều khiển lớp 8 sử dụng kiến thức/cách làm của bài An toàn điện lớp 8.",
+      "source_urls": [
+        "https://storage-edu.vnpt.vn/edu-vtu/4803/2023/Thongtu32/7.-chuong-trinh-mon-cong-nghe.pdf"
+      ]
+    },
+    {
+      "unit": "FOREIGN_LANGUAGE_16.WRITING_TALK",
+      "prerequisite": "FOREIGN_LANGUAGE_16.LANGUAGE_TOOLKIT",
+      "rationale": "Bài A short paragraph: viết, hỏi đáp và tự sửa sử dụng kiến thức/cách làm của bài Present simple: động từ và âm cuối -s.",
+      "source_urls": [
+        "https://filethcs.hcm.shieldix.app/data/hcmedu/thcscanthanh/attachments/2020_1/22_cttieng_anh_312_8120207.pdf"
+      ]
+    }
+  ]
+}

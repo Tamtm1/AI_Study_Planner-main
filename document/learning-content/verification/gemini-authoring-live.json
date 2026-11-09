@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-10-05T14:19:47.465872+00:00",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "learning-authoring-v1",
+  "mode": "live",
+  "input": "document/learning-content/canonical/math6-sets.json",
+  "output": "document/learning-content/verification/gemini-math6-draft.json",
+  "content_hash": "15011724d58c2422f6e6dc409fb3f946ef190d6ade82a87049f862f95dc2e90b",
+  "schema_validation": "passed",
+  "source_validation": "passed",
+  "state": "draft",
+  "human_review": "pending",
+  "published": false,
+  "questions": 6,
+  "blocks": 3,
+  "private_student_data_sent": false,
+  "transport": "compact SDK response_schema with JSON-encoded answer values",
+  "timeout_seconds": 60,
+  "tests": "19 content tests passed"
+}

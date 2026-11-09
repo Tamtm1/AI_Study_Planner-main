@@ -1,0 +1,21 @@
+{
+  "title": "Tập hợp các số tự nhiên theo điều kiện",
+  "objectives": [
+    {"key": "recognize", "text": "Đọc kí hiệu thuộc và không thuộc; phân biệt số phần tử với tổng phần tử."},
+    {"key": "apply", "text": "Liệt kê và đếm các số tự nhiên thỏa đồng thời điều kiện lớn hơn, nhỏ hơn và chẵn/lẻ."}
+  ],
+  "core_knowledge": [
+    "Trong quy ước của bài, N = {0; 1; 2; 3; ...}.",
+    "Tập hợp viết trong ngoặc nhọn, liệt kê mỗi phần tử một lần; thứ tự không thay đổi tập hợp.",
+    "a ∈ A là a thuộc A; a ∉ A là a không thuộc A.",
+    "Điều kiện nhỏ hơn 5 không bao gồm 5; lớn hơn 2 không bao gồm 2.",
+    "Số chẵn là số chia hết cho 2; 0 cũng là số chẵn.",
+    "Tập hợp số tự nhiên lớn hơn 2 và nhỏ hơn 6 là {3; 4; 5}, có ba phần tử; tổng bằng 12."
+  ],
+  "prerequisites": ["Đếm số tự nhiên, đọc điều kiện so sánh đơn giản"],
+  "safety_notes": [],
+  "template": "deterministic_math",
+  "estimated_minutes": 20,
+  "difficulty": 1,
+  "language": "vi"
+}

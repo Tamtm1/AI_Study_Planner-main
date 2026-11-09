@@ -1,0 +1,24 @@
+
+> frontend@0.0.0 e2e
+> playwright test e2e/parent-planner.spec.ts --grep=parent selects the school branch --workers=1 --output=/tmp/studyplanner-ci-dialogs-20261018/branch-final
+
+
+Running 5 tests using 1 worker
+
+(node:2095) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › e2e/parent-planner.spec.ts:291:1 › parent selects the school branch and only sees its topics (7.8s)
+(node:2108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [mobile-chromium] › e2e/parent-planner.spec.ts:291:1 › parent selects the school branch and only sees its topics (7.6s)
+(node:2118) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [desktop-firefox] › e2e/parent-planner.spec.ts:291:1 › parent selects the school branch and only sees its topics (7.1s)
+(node:2131) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [desktop-webkit] › e2e/parent-planner.spec.ts:291:1 › parent selects the school branch and only sees its topics (7.9s)
+(node:2145) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [mobile-webkit] › e2e/parent-planner.spec.ts:291:1 › parent selects the school branch and only sees its topics (7.4s)
+
+  5 passed (41.8s)

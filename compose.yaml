@@ -1,0 +1,90 @@
+name: ai-study-planner-local
+
+services:
+  learning-content:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.dev
+    command: ["python", "/workspace/scripts/export_learning_seed.py", "--pack", "/workspace/document/learning-content/packs/local-v2.json", "--output", "/seed/learning.sql"]
+    environment:
+      LEARNING_CONTENT_PREVIEW: ${LEARNING_CONTENT_PREVIEW:-false}
+    volumes:
+      - learning_seed:/seed
+
+  d1:
+    build:
+      context: .
+      dockerfile: cloudflare/d1-adapter/Dockerfile.dev
+    environment:
+      D1_ADAPTER_SECRET: ${D1_ADAPTER_SECRET:?Set D1_ADAPTER_SECRET in .env.compose}
+    volumes:
+      - d1_state:/data
+      - learning_seed:/seed:ro
+    depends_on:
+      learning-content:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8787:8787"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health',{headers:{'x-gateway-secret':process.env.D1_ADAPTER_SECRET}}).then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.dev
+    environment:
+      DATA_BACKEND: d1
+      D1_ADAPTER_URL: http://d1:8787
+      D1_ADAPTER_SECRET: ${D1_ADAPTER_SECRET:?Set D1_ADAPTER_SECRET in .env.compose}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env.compose}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-20}
+      APP_DEBUG: "false"
+      ENVIRONMENT: development
+      LEARNING_ENGINE_ENABLED: "true"
+      LEARNING_CONTENT_PREVIEW: ${LEARNING_CONTENT_PREVIEW:-false}
+      LEARNING_TUTOR_ENABLED: "true"
+      LEARNING_AUTHORING_ENABLED: "true"
+      FRONTEND_URL: http://127.0.0.1:5173
+      MAIL_BACKEND: file
+      MAIL_OUTBOX_DIR: /app/.local/mail-outbox
+      CORS_ORIGINS: '["http://localhost:5173","http://127.0.0.1:5173"]'
+    volumes:
+      - mail_outbox:/app/.local/mail-outbox
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      d1:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile.dev
+    environment:
+      VITE_API_BASE_URL: http://127.0.0.1:8000
+      VITE_APP_NAME: AI Study Planner
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  d1_state:
+  mail_outbox:
+  learning_seed:

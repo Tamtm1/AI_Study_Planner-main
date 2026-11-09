@@ -1,0 +1,15 @@
+name = "ai-study-planner-d1-adapter"
+main = "src/index.js"
+compatibility_date = "2026-09-20"
+
+[vars]
+GEMINI_DAILY_REQUEST_LIMIT = 10
+LOGIN_REQUEST_LIMIT = 30
+REGISTER_REQUEST_LIMIT = 20
+RECOVERY_REQUEST_LIMIT = 10
+
+[[d1_databases]]
+binding = "DB"
+database_name = "study_planner_db"
+database_id = "e7dce4e1-c20e-4233-8095-be89d99aa0b1"
+migrations_dir = "../../backend/migrations"

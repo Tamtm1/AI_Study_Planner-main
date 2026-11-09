@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+COPY backend/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+COPY backend/app ./app
+COPY backend/app /workspace/backend/app
+COPY scripts/learning_content.py /workspace/scripts/learning_content.py
+COPY scripts/export_learning_seed.py /workspace/scripts/export_learning_seed.py
+COPY document/CURRICULUM_REVIEW_QUEUE.csv /workspace/document/CURRICULUM_REVIEW_QUEUE.csv
+COPY document/learning-content/packs /workspace/document/learning-content/packs
+COPY document/learning-content/review-queue.json /workspace/document/learning-content/review-queue.json
+COPY document/learning-content/reviews-v2.json /workspace/document/learning-content/reviews-v2.json
+
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

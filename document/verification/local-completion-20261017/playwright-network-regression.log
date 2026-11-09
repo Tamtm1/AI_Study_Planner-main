@@ -1,0 +1,23 @@
+
+> frontend@0.0.0 e2e
+> playwright test e2e/reliability.spec.ts e2e/workspace-ui.spec.ts e2e/screenshots-showcase.spec.ts --project=desktop-firefox --project=mobile-webkit --workers=2 --reporter=list --output=/tmp/studyplanner-completion-20261017/playwright-network-regression
+
+
+Running 6 tests using 2 workers
+
+(node:61636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61635) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [desktop-firefox] › e2e/reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery (13.4s)
+  ✓  1 [desktop-firefox] › e2e/screenshots-showcase.spec.ts:27:1 › showcase uses supported routes and verified API data in both themes (32.1s)
+(node:61678) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [mobile-webkit] › e2e/reliability.spec.ts:5:1 › session moves, interactive lesson entry, multiple tabs and parent password recovery (14.0s)
+  ✓  3 [desktop-firefox] › e2e/workspace-ui.spec.ts:56:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (51.6s)
+(node:61734) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [mobile-webkit] › e2e/screenshots-showcase.spec.ts:27:1 › showcase uses supported routes and verified API data in both themes (30.7s)
+  ✓  6 [mobile-webkit] › e2e/workspace-ui.spec.ts:56:1 › all live pages render with real data; goals, weekly reports, class linkage, focus timer and account recovery work (49.2s)
+
+  6 passed (1.9m)

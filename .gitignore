@@ -1,0 +1,91 @@
+# ========================
+# Frontend (Node / Vite)
+# ========================
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+*.tsbuildinfo
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+
+# ========================
+# Backend (Python)
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+backend/.env
+backend/.env.local
+backend/.local/
+
+# ========================
+# Database & Migrations
+# ========================
+*.db
+*.sqlite3
+
+# ========================
+# Docker
+# ========================
+.docker/
+
+# ========================
+# IDE / OS
+# ========================
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ========================
+# Logs
+# ========================
+*.log
+logs/
+
+# ========================
+# Env & Secrets
+# ========================
+.env
+.env.*
+.env.local
+backend/.env
+frontend/.env
+!*.example
+!**/.env.example
+!**/.env.*.example
+
+# ========================
+# Cloudflare & Wrangler
+# ========================
+.wrangler/
+.dev.vars
+wrangler.log
+# Local exports may contain student data; never commit D1 backups.
+/backups/
+
+# Playwright browser test artifacts
+frontend/test-results/
+frontend/playwright-report/
+/browser-artifacts/

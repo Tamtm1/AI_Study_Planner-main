@@ -1,0 +1,226 @@
+name: Backend CI/CD → Render
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "ruff.toml"
+      - "cloudflare/d1-adapter/**"
+      - "frontend/**"
+      - "scripts/**"
+      - "compose.yaml"
+      - "render.yaml"
+      - ".env.compose.example"
+      - ".dockerignore"
+      - "document/CURRICULUM_SOURCE_AUDIT.json"
+      - "document/CURRICULUM_REVIEW_QUEUE.csv"
+      - "document/learning-content/**"
+      - "document/LEARNING_PRODUCT_PLAN.md"
+      - "document/LEARNING_ACCEPTANCE.md"
+      - ".github/workflows/backend.yml"
+      - ".github/workflows/frontend.yml"
+      - ".github/workflows/frontend-checks.yml"
+      - ".github/workflows/deploy-pages.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "ruff.toml"
+      - "cloudflare/d1-adapter/**"
+      - "frontend/**"
+      - "scripts/**"
+      - "compose.yaml"
+      - "render.yaml"
+      - ".env.compose.example"
+      - ".dockerignore"
+      - "document/CURRICULUM_SOURCE_AUDIT.json"
+      - "document/CURRICULUM_REVIEW_QUEUE.csv"
+      - "document/learning-content/**"
+      - "document/LEARNING_PRODUCT_PLAN.md"
+      - "document/LEARNING_ACCEPTANCE.md"
+      - ".github/workflows/backend.yml"
+      - ".github/workflows/frontend.yml"
+      - ".github/workflows/frontend-checks.yml"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy Worker, Render and Pages after remote D1 verification"
+        type: boolean
+        required: true
+        default: false
+
+concurrency:
+  group: backend-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
+jobs:
+  backend-checks:
+    name: Python, Worker & D1 acceptance
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: cloudflare/d1-adapter/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install bcrypt pytest pytest-asyncio httpx
+          pip check
+
+      - name: Validate GitHub Actions workflows
+        run: python ../scripts/check_local.py workflows
+
+      - name: Lint with Ruff
+        run: ruff check app/ tests/ ../scripts/
+
+      - name: Run backend unit and integration tests
+        env:
+          DATABASE_URL: "sqlite+aiosqlite:///:memory:"
+          SECRET_KEY: "ci-test-secret-key-not-used-in-production"
+          ENVIRONMENT: "test"
+          GEMINI_API_KEY: "test-key"
+          APP_DEBUG: "false"
+          DATA_BACKEND: "sqlite"
+          PYTHONPATH: "."
+        run: python -m pytest tests/ -v --tb=short
+
+      - name: Install D1 adapter tooling
+        run: npm ci --prefix ../cloudflare/d1-adapter
+
+      - name: Test D1 transactions, retries, ownership and gateway
+        run: npm test --prefix ../cloudflare/d1-adapter
+
+      - name: Apply D1 local migrations and start adapter
+        run: |
+          printf 'GATEWAY_SECRET=ci-local-secret\n' > ../cloudflare/d1-adapter/.dev.vars
+          cd ../cloudflare/d1-adapter
+          ./node_modules/.bin/wrangler d1 migrations apply DB --local
+          ./node_modules/.bin/wrangler dev --local --port 8787 --var REGISTER_REQUEST_LIMIT:100 > /tmp/d1-adapter.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail -H 'x-gateway-secret: ci-local-secret' http://127.0.0.1:8787/health > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/d1-adapter.log
+          exit 1
+
+      - name: Smoke FastAPI → Worker → D1 local
+        env:
+          APP_DEBUG: "false"
+          LEARNING_ENGINE_ENABLED: "false"
+          LEARNING_CONTENT_PREVIEW: "false"
+        run: |
+          python ../scripts/smoke_d1_local.py
+          python ../scripts/smoke_reliability.py
+
+      - name: Check source mappings and school branches
+        env:
+          LEARNING_ENGINE_ENABLED: "false"
+          LEARNING_CONTENT_PREVIEW: "false"
+        run: |
+          python ../scripts/verify_curriculum_catalog.py
+          python ../scripts/validate_curriculum_reviews.py
+          python ../scripts/smoke_curriculum_variants.py
+
+      - name: Rehearse D1 local backup and restore
+        run: python ../scripts/verify_d1_restore.py
+
+  frontend-checks:
+    name: Frontend checks
+    uses: ./.github/workflows/frontend-checks.yml
+
+  test:
+    # Keep the existing required-check name; browser/Compose run separately.
+    name: 🧪 Lint, Unit & D1 Local Smoke
+    needs: [backend-checks, frontend-checks]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require backend and frontend checks to succeed
+        env:
+          BACKEND_RESULT: ${{ needs.backend-checks.result }}
+          FRONTEND_RESULT: ${{ needs.frontend-checks.result }}
+        run: |
+          printf 'Backend: %s\nFrontend: %s\n' "$BACKEND_RESULT" "$FRONTEND_RESULT"
+          failed=0
+          if [ "$BACKEND_RESULT" != success ]; then
+            echo "::error::Backend checks: $BACKEND_RESULT"
+            failed=1
+          fi
+          if [ "$FRONTEND_RESULT" != success ]; then
+            echo "::error::Frontend checks: $FRONTEND_RESULT"
+            failed=1
+          fi
+          exit "$failed"
+
+  deploy-worker:
+    name: Deploy D1 Worker before backend
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy))
+    environment: production
+    steps:
+      - name: Checkout validated Worker code
+        uses: actions/checkout@v4
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: cloudflare/d1-adapter/package-lock.json
+      - name: Install pinned Worker dependencies
+        run: npm ci
+        working-directory: cloudflare/d1-adapter
+      - name: Deploy Worker while preserving production variables
+        run: npx --no-install wrangler deploy --keep-vars
+        working-directory: cloudflare/d1-adapter
+        env:
+          # The D1 Worker can belong to a different account from Pages.
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKER_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_WORKER_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy:
+    name: 🚀 Deploy to Render
+    needs: [test, deploy-worker]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy))
+    environment: production
+
+    steps:
+      - name: Trigger Render Deploy Hook
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "RENDER_DEPLOY_HOOK_URL is required for a production deploy" >&2
+            exit 1
+          fi
+          curl -X POST "$RENDER_DEPLOY_HOOK_URL" --fail --silent --show-error
+          echo "Render deploy triggered"
+
+  deploy-frontend:
+    name: 🚀 Deploy frontend to Cloudflare Pages
+    needs: [test, deploy-worker]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy))
+    uses: ./.github/workflows/deploy-pages.yml
+    secrets: inherit

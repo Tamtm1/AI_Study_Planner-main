@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-10-17T21:45:33+07:00",
+  "readiness": "ready",
+  "database": "connected",
+  "frontend_final_subject_and_branch_controls": true,
+  "frontend_final_extra_class_select_and_refresh_recovery": true,
+  "ports": [
+    8031,
+    5195
+  ]
+}

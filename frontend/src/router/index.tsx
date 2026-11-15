@@ -11,6 +11,7 @@ const LoginPage = lazy(() => import("@/pages/auth/LoginPage"));
 const RegisterPage = lazy(() => import("@/pages/auth/RegisterPage"));
 const ForgotPasswordPage = lazy(() => import("@/pages/auth/ForgotPasswordPage"));
 const ResetPasswordPage = lazy(() => import("@/pages/auth/ResetPasswordPage"));
+const HomePage = lazy(() => import("@/pages/HomePage"));
 const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
 
 // Student Pages
@@ -39,7 +40,7 @@ const LoadingFallback = () => (
 const RootRedirect = () => {
   const { isAuthenticated, isBootstrapping, user } = useAuthStore();
   if (isBootstrapping) return <LoadingFallback />;
-  if (!isAuthenticated) return <Navigate to={ROUTES.LOGIN} replace />;
+  if (!isAuthenticated) return <HomePage />;
   if (user?.role === "parent") return <Navigate to={ROUTES.PARENT.DASHBOARD} replace />;
   return <Navigate to={ROUTES.STUDENT.DASHBOARD} replace />;
 };
@@ -88,7 +89,7 @@ const router = createBrowserRouter([
     ],
   },
 
-  // Root redirect
+  // Root page redirects signed-in users and welcomes everyone else
   { path: "/", element: <RootRedirect /> },
   { path: "*", element: <Suspense fallback={<LoadingFallback />}><NotFoundPage /></Suspense> },
 ]);

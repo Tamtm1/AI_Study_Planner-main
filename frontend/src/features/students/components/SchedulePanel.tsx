@@ -72,7 +72,9 @@ export function SchedulePanel({ studentId, kind }: { studentId: string; kind: Sc
   const [importOpen, setImportOpen] = useState(false);
   const [viewMode, setViewMode] = useState<"grouped" | "matrix">("grouped");
   const [selectedDay, setSelectedDay] = useState<string | number>("all");
-  const multipleDays = kind === "extra-classes" && !editing;
+  const multipleDays =
+    !editing &&
+    (kind === "extra-classes" || kind === "availability" || kind === "blocked-times");
 
   const timetableImage = useQuery({
     queryKey: ["timetable-image", studentId],

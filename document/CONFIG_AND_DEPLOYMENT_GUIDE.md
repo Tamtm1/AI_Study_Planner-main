@@ -117,6 +117,14 @@ CORS_ORIGINS=["https://ai-study-planner-2wk.pages.dev"]
 
 Giữ `ENVIRONMENT=production`. Kiểm tra các biến production còn lại đã cấu hình: `DATA_BACKEND=d1`, `APP_DEBUG=false`, `LEARNING_CONTENT_PREVIEW=false`, Worker HTTPS, hai secret riêng tối thiểu 32 ký tự và `MAIL_BACKEND=disabled`. Dự án không dùng email nên không cần biến SMTP. Sau khi app khởi động, `/ready` cần trả 200 để xác nhận adapter/D1 sẵn sàng. Nếu nhận 503, xem cấu hình Worker/D1 và migrations; đó là bước kiểm tra sau lỗi khởi động này.
 
+### Sửa lỗi `Chưa cấu hình Gemini để đọc ảnh`
+
+Lỗi `OCR_NOT_CONFIGURED` trả HTTP 503 trước khi gọi Gemini. `render.yaml` cố ý khai báo `GEMINI_API_KEY` là `sync: false`, nên phải tự đặt key trên **Render Dashboard → backend service → Environment**; không đưa key vào repo, frontend, hoặc tin nhắn. Đặt `GEMINI_MODEL=gemini-3.5-flash-lite` (model mặc định đang dùng trong repo), sau đó chọn **Save and deploy**. Kiểm tra key không để trống, không phải giá trị mẫu, thuộc dự án Google AI có quyền gọi model và không có khoảng trắng thừa. Việc sửa `.env` local hoặc chỉ push code không cập nhật biến trên service Render đang chạy.
+
+Nếu deploy local, đặt hai biến tương tự trong `backend/.env` rồi khởi động lại backend. SDK `google-genai` đã được khai báo trong `backend/requirements.txt`; cài lại dependency nếu môi trường backend được dựng trước khi có dependency này.
+
+Nếu đã đặt key mà lỗi đổi thành `OCR_PROVIDER_FAILED`, server đã nhận cấu hình nhưng request tới Gemini thất bại. Xem log backend theo `diagnostic`, `provider_code` và `model` để phân biệt key/model không hợp lệ, schema, ảnh, billing hoặc giới hạn vùng; log không ghi API key hay nội dung ảnh. Không kiểm tra bằng cách đưa key vào URL hoặc log.
+
 ### Sửa lỗi SQLAlchemy không tải được dialect HTTPS
 
 Nếu log báo `Can't load plugin: sqlalchemy.dialects:https`, biến `DATABASE_URL` đã bị đặt thành URL HTTPS của Worker/D1. URL Worker phải nằm trong `D1_ADAPTER_URL`, không phải `DATABASE_URL`. Với `DATA_BACKEND=d1`, backend không tạo SQLAlchemy engine/session; `DATABASE_URL` cũ được bỏ qua. Xóa biến này khỏi Render để tránh nhầm với kết nối D1.

@@ -48,7 +48,7 @@ class Settings(BaseSettings):
     PASSWORD_RESET_MINUTES: int = Field(default=30, ge=5, le=60)
 
     # ── Gemini AI ────────────────────────────────────
-    GEMINI_API_KEY: str = ""
+    GEMINI_API_KEY: str = "AQ.Ab8RN6Iphp2TdpaJ4VmEn7EINSxIWzTadR15QSU7mYu55C7xgw"
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     GEMINI_TIMEOUT_SECONDS: int = Field(default=20, ge=10, le=60)
     LEARNING_ENGINE_ENABLED: bool = True

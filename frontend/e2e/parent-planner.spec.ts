@@ -132,37 +132,56 @@ test("parent configures a weekly plan and student sees the same scheduled lesson
   await openTab("Thời gian có thể học");
   await page.getByRole("button", { name: "Thêm khung giờ" }).click();
   const scheduleDialog = page.getByRole("dialog", { name: "Thêm thời gian có thể học" });
-  const startTime = scheduleDialog.getByLabel("Bắt đầu");
-  const endTime = scheduleDialog.getByLabel("Kết thúc");
-  const saveAvailability = async (weekday: number) => {
+  const startTime = scheduleDialog.getByLabel("Giờ bắt đầu");
+  const endTime = scheduleDialog.getByLabel("Giờ kết thúc");
+  const saveAvailability = async (weekdays: number[]) => {
     await expectModalReady(page, scheduleDialog);
+    for (const weekday of weekdays) {
+      await scheduleDialog.getByRole("checkbox", { name: ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"][weekday] }).check();
+    }
     await startTime.fill("18:00");
     await startTime.blur();
     await endTime.fill("19:00");
     await endTime.blur();
     await expect(startTime).toHaveValue("18:00");
     await expect(endTime).toHaveValue("19:00");
-    // Commit native time inputs before submitting, including on the second open.
-    const [saved] = await Promise.all([
-      page.waitForResponse(response => response.request().method() === "POST" && new URL(response.url()).pathname.endsWith("/availability")),
+    const [savedResponses] = await Promise.all([
+      Promise.all(weekdays.map(weekday => page.waitForResponse(response =>
+        response.request().method() === "POST" &&
+        new URL(response.url()).pathname.endsWith("/availability") &&
+        response.request().postDataJSON().weekday === weekday))),
       scheduleDialog.getByRole("button", { name: "Đồng ý", exact: true }).click(),
     ]);
-    expect(saved.ok()).toBe(true);
-    expect(saved.request().postDataJSON()).toMatchObject({ weekday, start_time: "18:00", end_time: "19:00" });
+    for (const saved of savedResponses) {
+      expect(saved.ok()).toBe(true);
+      expect(saved.request().postDataJSON()).toMatchObject({ start_time: "18:00", end_time: "19:00" });
+    }
     await expect(scheduleDialog).toBeHidden();
   };
-  await saveAvailability(0);
+  await saveAvailability([0, 1]);
   await expect(page.getByText("18:00–19:00")).toBeVisible();
-
-  // Leave another real study day for the archive → new-plan flow. A completed
-  // Monday session still consumes Monday's same-subject density after archival.
-  await page.getByRole("button", { name: "Thêm khung giờ" }).click();
-  await expectModalReady(page, scheduleDialog);
-  await scheduleDialog.getByRole("combobox", { name: /Thứ$/ }).click();
-  await page.locator(".ant-select-dropdown:visible .ant-select-item-option").filter({ hasText: /^Thứ Ba$/ }).click();
-  await saveAvailability(1);
   await expect(page.locator(".schedule-row").filter({ hasText: "Thứ Ba" })).toContainText("18:00–19:00");
 
+  await openTab("Ăn, nghỉ và việc khác");
+  await page.getByRole("button", { name: "Thêm khung giờ" }).click();
+  const blockedDialog = page.getByRole("dialog", { name: "Thêm ăn, nghỉ và việc khác" });
+  await expectModalReady(page, blockedDialog);
+  await blockedDialog.getByRole("checkbox", { name: "Thứ Hai" }).check();
+  await blockedDialog.getByRole("checkbox", { name: "Thứ Tư" }).check();
+  await blockedDialog.getByLabel("Giờ bắt đầu").fill("19:00");
+  await blockedDialog.getByLabel("Giờ kết thúc").fill("19:30");
+  await blockedDialog.getByLabel("Hoạt động").fill("Ăn tối");
+  const [blockedResponses] = await Promise.all([
+    Promise.all([0, 2].map(weekday => page.waitForResponse(response =>
+      response.request().method() === "POST" &&
+      new URL(response.url()).pathname.endsWith("/blocked-times") &&
+      response.request().postDataJSON().weekday === weekday))),
+    blockedDialog.getByRole("button", { name: "Đồng ý", exact: true }).click(),
+  ]);
+  for (const saved of blockedResponses) expect(saved.ok()).toBe(true);
+  await expect(blockedDialog).toBeHidden();
+
+  // A completed Monday session still consumes Monday's same-subject density after archival.
   await openTab("Xem trước giờ học");
   const localDate = new Date(Date.now() + 7 * 60 * 60 * 1000);
   const daysUntilMonday = (8 - localDate.getUTCDay()) % 7 || 7;

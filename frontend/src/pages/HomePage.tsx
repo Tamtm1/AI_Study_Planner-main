@@ -13,7 +13,7 @@ import {
 import { Link } from "react-router-dom";
 import { Brand } from "@/components/ui/Brand";
 import { ROUTES } from "@/router/routes";
-import "./home.css";
+import "@/styles/home.css";
 
 const features = [
   {

@@ -7,7 +7,7 @@ import { AppSidebar } from "./AppSidebar";
 const { Content } = Layout;
 
 export const MainLayout = () => {
-  const [collapsed, setCollapsed] = useState(() => window.matchMedia("(max-width: 767px)").matches);
+  const [collapsed, setCollapsed] = useState(() => window.matchMedia("(max-width: 991px)").matches);
 
   return (
     <Layout className="app-shell" style={{ minHeight: "100vh", background: "var(--bg-canvas)" }}>

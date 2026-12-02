@@ -10,7 +10,7 @@ import { ROUTES } from "@/router/routes";
 import { Brand } from "@/components/ui/Brand";
 
 const pageNames: Record<string, string> = {
-  "/parent/dashboard": "Tổng quan", "/parent/goals": "Mục tiêu học tập", "/parent/timetable": "Lịch và giờ rảnh",
+  "/parent/dashboard": "Tổng quan", "/parent/goals": "Mục tiêu rèn luyện", "/parent/timetable": "Lịch và giờ rảnh",
   "/parent/monitor": "Báo cáo tiến độ", "/parent/profile": "Hồ sơ tài khoản",
   "/student/dashboard": "Tổng quan", "/student/study-plan": "Kế hoạch học tập", "/student/calendar": "Lịch tuần",
   "/student/tasks": "Phiên học", "/student/curriculum": "Chương trình học", "/student/profile": "Hồ sơ tài khoản",

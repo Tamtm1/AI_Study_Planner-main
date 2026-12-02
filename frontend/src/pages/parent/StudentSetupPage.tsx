@@ -1,32 +1,44 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, App, Button, Card, Checkbox, Empty, Form, Input, InputNumber, Popconfirm, Select, Space, Spin, Tabs, Tag, Typography } from "antd";
+import { Alert, App, Button, Card, Empty, Form, Input, InputNumber, Popconfirm, Space, Spin, Tabs, Tag, Typography } from "antd";
 import { Modal } from "@/components/ui/Modal";
 import { DataList as List } from "@/components/ui/DataList";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import dayjs from "dayjs";
 import { isAxiosError } from "axios";
 import { studentsApi } from "@/features/students/api/studentsApi";
-import { plannerInputsApi, type PlanSummary, type PlannerSettings, type ScheduleKind, type Selection, type SelectionInput, type Subject } from "@/features/students/api/plannerInputsApi";
+import { plannerInputsApi, type PlanSummary, type PlannerSettings, type ScheduleKind } from "@/features/students/api/plannerInputsApi";
 import { SchedulePanel } from "@/features/students/components/SchedulePanel";
 import { MasterScheduleView } from "@/features/students/components/MasterScheduleView";
 import { scheduleLabels } from "@/features/students/utils/schedules";
 import { GoalsPanel } from "@/features/students/components/GoalsPanel";
+import { SubjectsPanel } from "@/features/students/components/SubjectsPanel";
 import { RescheduleTaskModal } from "@/features/students/components/RescheduleTaskModal";
 import type { GeneratedTask } from "@/features/students/api/plannerInputsApi";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { LoadingState } from "@/components/ui/LoadingState";
-import { MobileTabSelect } from "@/components/ui/MobileTabSelect";
-import { EmptyState } from "@/components/common/EmptyState";
-import { SubjectMark } from "@/components/ui/SubjectBadge";
 import { SessionCard } from "@/components/ui/SessionCard";
-import { CalendarOutlined, CheckCircleOutlined, ClockCircleOutlined, ReadOutlined } from "@ant-design/icons";
+import { ArrowLeftOutlined, ArrowRightOutlined, CalendarOutlined, CheckCircleOutlined, ClockCircleOutlined, ReadOutlined } from "@ant-design/icons";
 import { StatCard } from "@/components/common/StatCard";
 import { formatInTimezone, formatDateKey } from "@/features/students/utils/week";
 import { useStudyWeek, validWeek } from "@/features/students/utils/useStudyWeek";
 import { learningApi } from "@/features/learning/api/learningApi";
 
 const hoursLabel = (minutes: number) => `${(minutes / 60).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} giờ`;
+const setupSteps = [
+  { key: "subjects", number: "01", title: "Môn học", description: "Chọn môn cần tập trung" },
+  { key: "goals", number: "02", title: "Mục tiêu", description: "Đặt mục tiêu vừa sức" },
+  { key: "schedule", number: "03", title: "Lịch & thời gian", description: "Nhập lịch sinh hoạt trong tuần" },
+  { key: "settings", number: "04", title: "Giới hạn học", description: "Tùy chỉnh nhịp học phù hợp" },
+  { key: "preview", number: "05", title: "Xem trước", description: "Kiểm tra rồi tạo kế hoạch" },
+];
+const scheduleStepKinds: ScheduleKind[] = ["school-schedule", "extra-classes", "availability", "blocked-times"];
+const scheduleStepDescriptions: Record<ScheduleKind, string> = {
+  "school-schedule": "Thêm thời khóa biểu ở trường để kế hoạch không xếp giờ tự học trùng với giờ lên lớp.",
+  "extra-classes": "Ghi lại các buổi học thêm để tránh trùng lịch và phân bổ thời gian theo từng môn.",
+  availability: "Chọn những khoảng thời gian con có thể tự học trong tuần.",
+  "blocked-times": "Đánh dấu giờ ăn, ngủ, nghỉ và các việc cố định khác để giữ nhịp học cân bằng.",
+};
 const shortfallDescriptions = {
   INSUFFICIENT_TIME: "Giờ rảnh còn lại không đủ. Hãy thêm thời gian có thể học hoặc giảm mục tiêu tuần.",
   NO_ELIGIBLE_TOPICS: "Các Topic đủ điều kiện trong tuần đã được xếp hết. Hãy kiểm tra môn học và nội dung chương trình.",
@@ -34,145 +46,6 @@ const shortfallDescriptions = {
   INSUFFICIENT_STUDY_CAPACITY: "Chưa đủ sức chứa trong giới hạn số phiên, thời lượng và khoảng nghỉ. Thêm giờ rảnh hoặc giảm mục tiêu tuần; hệ thống không dồn nhiều bài cùng môn vào một tối.",
   LEARNING_CONTENT_UNAVAILABLE: "Một số chủ đề chưa có nội dung học đủ điều kiện. Chọn môn có bài học hoặc bổ sung nội dung trước khi tạo phiên.",
 };
-const curriculumNotes: Record<string, string> = {
-  FOREIGN_LANGUAGE_1: "Ngoại ngữ 1 trong bản này là Tiếng Anh. Topic tóm tắt các chủ điểm và kĩ năng theo chương trình; nội dung cụ thể theo sách và kế hoạch của trường.",
-  FOREIGN_LANGUAGE_2: "Ngoại ngữ 2 nằm ngoài phạm vi bản này; môn đã chọn trước đây chỉ được giữ để xem hoặc xóa.",
-  ETHNIC_LANGUAGE: "Tiếng dân tộc thiểu số nằm ngoài phạm vi bản này; môn đã chọn trước đây chỉ được giữ để xem hoặc xóa.",
-  LOCAL_EDUCATION: "Cần tỉnh/thành và tài liệu giáo dục địa phương của lớp học trước khi có Topic cho hoạt động này.",
-  TECHNOLOGY: "Chọn mô đun Công nghệ lớp 9 theo kế hoạch của trường. Nếu chưa chọn, planner chỉ dùng phần hướng nghiệp chung; thực hành cần theo hướng dẫn của giáo viên.",
-  PHYSICAL_EDUCATION: "Chọn môn thể thao mà trường đang dạy. Các Topic hỗ trợ ôn kiến thức và tự đánh giá; phần tập luyện cần theo hướng dẫn giáo viên và điều kiện thể lực.",
-  ARTS: "Âm nhạc và Mĩ thuật dùng chủ đề mở; bài hát, chất liệu và đề tài cụ thể phụ thuộc trường.",
-  INFORMATICS: "Chọn một nhánh Tin học lớp 8–9 mà trường đang dạy. Nếu chưa chọn, planner chỉ dùng nội dung chung.",
-};
-
-function SubjectsPanel({ studentId, grade }: { studentId: string; grade: number }) {
-  const { message } = App.useApp();
-  const queryClient = useQueryClient();
-  const [form] = Form.useForm<SelectionInput>();
-  const [editing, setEditing] = useState<Selection | null>(null);
-  const [open, setOpen] = useState(false);
-  const [subjectDialogReady, setSubjectDialogReady] = useState(false);
-  const [topicFor, setTopicFor] = useState<Selection | null>(null);
-  const [topicsDialogReady, setTopicsDialogReady] = useState(false);
-  const subjectId = Form.useWatch("subject_id", form);
-  const variants = useQuery({ queryKey: ["curriculum-variants", grade, subjectId],
-    queryFn: () => plannerInputsApi.curriculumVariants(grade, subjectId!), enabled: open && !!subjectId });
-  const catalog = useQuery({ queryKey: ["subjects", grade], queryFn: () => plannerInputsApi.subjects(grade) });
-  const selected = useQuery({ queryKey: ["student-subjects", studentId], queryFn: () => plannerInputsApi.selections(studentId) });
-  const topics = useQuery({ queryKey: ["curriculum-topics", grade, topicFor?.subject_id, topicFor?.curriculum_variant_id],
-    queryFn: () => plannerInputsApi.curriculumTopics(grade, topicFor!.subject_id, topicFor!.curriculum_variant_id), enabled: !!topicFor });
-  const save = useMutation({
-    mutationFn: (value: SelectionInput) => editing
-      ? plannerInputsApi.updateSelection(studentId, editing.id, value)
-      : plannerInputsApi.addSelection(studentId, value),
-    onSuccess: async () => { await Promise.all([
-      queryClient.invalidateQueries({ queryKey: ["student-subjects", studentId] }),
-      queryClient.invalidateQueries({ queryKey: ["slot-preview", studentId] }),
-      queryClient.invalidateQueries({ queryKey: ["progress", studentId] }),
-      queryClient.invalidateQueries({ queryKey: ["parent-dashboard"] }),
-    ]); setOpen(false); message.success("Đã lưu môn học"); },
-    onError: (error) => {
-      const detail = isAxiosError(error) ? error.response?.data?.detail : null;
-      message.error(detail === "subject_has_no_topics" ? "Môn này chưa có Topic để lập kế hoạch." :
-        detail === "subject_out_of_scope" ? "Môn này chưa được hỗ trợ trong bản hiện tại." :
-        detail === "variant_has_active_tasks" ? "Nhánh cũ còn phiên chưa xong. Hãy lưu trữ kế hoạch cũ trước khi đổi nhánh." :
-        detail === "curriculum_variant_mismatch" ? "Nhánh không phù hợp môn/lớp đang chọn." : "Không lưu được môn học");
-    },
-  });
-  const remove = useMutation({
-    mutationFn: (id: string) => plannerInputsApi.deleteSelection(studentId, id),
-    onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ["student-subjects", studentId] }); message.success("Đã xóa môn học"); },
-    onError: (error) => {
-      const detail = isAxiosError(error) ? error.response?.data?.detail : null;
-      message.error(detail === "subject_has_active_tasks" ? "Môn còn phiên chưa xong. Lưu trữ kế hoạch cũ trước khi xóa môn." :
-        detail === "subject_has_goals" ? "Hãy xóa mục tiêu liên quan trước khi xóa môn." : "Không xóa được môn học");
-    },
-  });
-  const start = (item?: Selection) => {
-    setSubjectDialogReady(false);
-    setEditing(item ?? null);
-    form.resetFields();
-    form.setFieldsValue(item ? {
-      subject_id: item.subject_id, strength_level: item.strength_level, target_level: item.target_level,
-      is_weak_subject: !!item.is_weak_subject, is_goal_subject: !!item.is_goal_subject,
-      priority_override: item.priority_override,
-      curriculum_variant_id: item.curriculum_variant_id,
-    } : { subject_id: undefined, strength_level: undefined, target_level: undefined,
-      is_weak_subject: false, is_goal_subject: false, priority_override: undefined, curriculum_variant_id: null });
-    setOpen(true);
-  };
-  return <Card title="Môn học" extra={<Button type="primary" onClick={() => start()}>Chọn môn</Button>}>
-    <p className="panel-intro">Chọn môn con cần tự học và mức độ ưu tiên. Với môn có nhánh, chọn nội dung trường đang dạy.</p>
-    {catalog.isError || selected.isError ? <Alert type="error" title="Không tải được môn học" /> : null}
-    {catalog.isLoading || selected.isLoading ? <Spin /> : null}
-    {selected.data?.length === 0 ? <EmptyState icon={<ReadOutlined />} title="Chọn những môn con đang học" description="Thêm môn, đặt mức hiện tại và mục tiêu. Các chủ đề được lấy từ chương trình đúng lớp của con." /> : null}
-    {selected.data?.some((item) => catalog.data?.find((subject) => subject.id === item.subject_id)?.verified_topic_count === 0) ?
-      <Alert type="warning" showIcon title="Một số môn đã chọn chưa có nội dung" description="Planner chưa thể lập kế hoạch cho các môn này. Hãy bỏ môn chưa có Topic hoặc chờ bổ sung chương trình phù hợp." /> : null}
-    <div className="subject-selection-grid">{selected.data?.map(item => {
-      const count = catalog.data?.find(subject => subject.id === item.subject_id)?.verified_topic_count;
-      return <article className="goal-card" key={item.id} style={{padding:20}}><div className="subject-progress-heading"><div className="subject-progress-name"><SubjectMark name={item.name} /><strong>{item.name}</strong></div><Tag color={count ? "cyan" : "gold"}>{count === undefined ? "Đang tải" : count ? `${count} chủ đề chung` : "Chưa hỗ trợ"}</Tag></div>
-        <div className="inline-meta" style={{margin:"12px 0"}}><span>Hiện tại {item.strength_level ?? "—"}/5</span><span>Mục tiêu {item.target_level ?? "—"}/5</span></div>{item.curriculum_variant_name && <p className="muted" style={{fontSize:12,marginBottom:12}}>{item.curriculum_variant_name}</p>}<div className="inline-meta">{!!item.is_weak_subject && <Tag color="gold">Cần củng cố</Tag>}{!!item.is_goal_subject && <Tag color="cyan">Môn mục tiêu</Tag>}</div>
-        <div className="goal-card-controls"><Button size="small" onClick={() => { setTopicsDialogReady(false); setTopicFor(item); }}>Chủ đề</Button><Button size="small" onClick={() => start(item)}>Sửa</Button><Popconfirm title="Xóa môn này?" okText="Xóa" cancelText="Giữ lại" onConfirm={() => remove.mutate(item.id)}><Button size="small" type="text" danger disabled={remove.isPending}>Xóa</Button></Popconfirm></div>
-      </article>;
-    })}</div>
-    <Modal title={editing ? "Sửa môn học" : "Chọn môn học"} open={open} onCancel={() => setOpen(false)} onOk={() => form.submit()} confirmLoading={save.isPending}
-      afterOpenChange={setSubjectDialogReady} wrapProps={{ "aria-busy": !subjectDialogReady || variants.isFetching }} closable={{ disabled: !subjectDialogReady }}
-      okButtonProps={{ disabled: !subjectDialogReady || variants.isFetching || variants.isError || catalog.isLoading || catalog.isError }} forceRender>
-      {!editing ? <Alert style={{ marginBottom: 16 }} type="info" showIcon title="Ngoại ngữ 1 là Tiếng Anh" description="Giáo dục địa phương cần tài liệu theo tỉnh/thành nên hiện chưa thể chọn. Ngoại ngữ 2 và Tiếng dân tộc không thuộc phạm vi bản này." /> : null}
-      <Form name={`subject-selection-${studentId}`} form={form} layout="vertical" disabled={!subjectDialogReady || save.isPending}
-        onFinish={(value) => { if (subjectDialogReady && !variants.isFetching && !variants.isError && !save.isPending) save.mutate(value); }}>
-        <Form.Item name="subject_id" label="Môn" rules={[{ required: true, message: "Chọn môn" }]}>
-          <Select virtual={false} disabled={!!editing || !subjectDialogReady || save.isPending} onChange={() => form.setFieldValue("curriculum_variant_id", null)} options={(catalog.data ?? []).filter((s: Subject) =>
-            !!editing || (s.code !== "FOREIGN_LANGUAGE_2" && s.code !== "ETHNIC_LANGUAGE" && !selected.data?.some((x) => x.subject_id === s.id))).map((s: Subject) => ({
-            value: s.id,
-            disabled: !editing && !s.verified_topic_count,
-            label: `${s.name} · ${s.verified_topic_count ? `${s.verified_topic_count} Topic chung` : "chưa hỗ trợ lập kế hoạch"}`,
-          }))} />
-        </Form.Item>
-        {variants.isError ? <Alert type="error" title="Không tải được nhánh chương trình" action={<Button onClick={() => void variants.refetch()}>Thử lại</Button>} /> : null}
-        {subjectId && (variants.isFetching || variants.isError || !!variants.data?.length) ? <Form.Item name="curriculum_variant_id" label="Nhánh/mô đun trường đang dạy" extra="Chọn theo chương trình của trường. Để trống thì chỉ xếp các Topic chung.">
-          <Select virtual={false} allowClear placeholder={variants.isFetching ? "Đang tải nhánh chương trình…" : "Chỉ nội dung chung"}
-            disabled={!subjectDialogReady || variants.isFetching || variants.isError || save.isPending} loading={variants.isFetching} options={(variants.data ?? []).map((variant) => ({
-            value: variant.id, label: variant.name, disabled: !variant.topic_count,
-          }))} />
-        </Form.Item> : null}
-        <Space wrap>
-          <Form.Item name="strength_level" label="Mức hiện tại (1–5)"><InputNumber min={1} max={5} /></Form.Item>
-          <Form.Item name="target_level" label="Mục tiêu (1–5)" extra="Mỗi mức tương ứng 20 điểm nắm vững ước lượng. Để trống dùng mức 4."><InputNumber min={1} max={5} /></Form.Item>
-          <Form.Item name="priority_override" label="Ưu tiên (0–100)"><InputNumber min={0} max={100} /></Form.Item>
-        </Space>
-        <Form.Item name="is_weak_subject" valuePropName="checked"><Checkbox>Cần củng cố</Checkbox></Form.Item>
-        <Form.Item name="is_goal_subject" valuePropName="checked"><Checkbox>Môn mục tiêu</Checkbox></Form.Item>
-      </Form>
-    </Modal>
-    <Modal title={`Chương trình ${topicFor?.name ?? "môn học"} · Lớp ${grade}`} open={!!topicFor} onCancel={() => setTopicFor(null)} footer={null} width={680}
-      afterOpenChange={setTopicsDialogReady} wrapProps={{ "aria-busy": !topicsDialogReady || topics.isFetching }} closable={{ disabled: !topicsDialogReady }} destroyOnHidden>
-      {(() => {
-        const code = catalog.data?.find((subject) => subject.id === topicFor?.subject_id)?.code;
-        const note = code && (code !== "TECHNOLOGY" || grade === 9) && (code !== "INFORMATICS" || grade >= 8) ? curriculumNotes[code] : undefined;
-        return note ? <Alert type="info" showIcon style={{ marginBottom: 12 }} title="Phạm vi Topic hiện có" description={note} /> : null;
-      })()}
-      {topics.isLoading ? <Spin /> : null}
-      {topics.isError ? <Alert type="error" title="Không tải được chủ đề chương trình" /> : null}
-      {topics.data?.length === 0 ? <Empty description="Chưa có Topic cho môn và lớp này" /> : null}
-      {topics.data?.length ? <>
-        <Typography.Paragraph type="secondary">Các Topic tóm tắt nội dung chương trình theo từng lớp, có tham chiếu trang/mục của văn bản nguồn. Thời lượng là ước tính của planner, không phải số tiết bắt buộc; hãy đối chiếu bài học và hoạt động thực hành với kế hoạch của trường.</Typography.Paragraph>
-        <List dataSource={topics.data} renderItem={(topic) => <List.Item>
-          <Space orientation="vertical" style={{ width: "100%" }}>
-            <Space wrap><Typography.Text strong>{topic.order_index}. {topic.title}</Typography.Text><Typography.Text type="secondary">~{topic.estimated_minutes} phút</Typography.Text></Space>
-            <Typography.Text>{topic.learning_objective}</Typography.Text>
-            {topic.curriculum_variant_id ? <Tag>Nhánh đã chọn</Tag> : null}
-            {topic.source_reference ? <Typography.Text type="secondary">Đối chiếu: {topic.source_reference}</Typography.Text> : null}
-          </Space>
-        </List.Item>} />
-        <Typography.Paragraph type="secondary">Nguồn chương trình: {topics.data[0].curriculum_version}</Typography.Paragraph>
-        <Space wrap>{[...new Set(topics.data.map((topic) => topic.source_url))].map((source, index) =>
-          <Typography.Link key={source} href={source} target="_blank" rel="noreferrer">Văn bản nguồn {index + 1}</Typography.Link>)}</Space>
-      </> : null}
-    </Modal>
-  </Card>;
-}
-
 function SettingsPanel({ studentId }: { studentId: string }) {
   const { message } = App.useApp();
   const client = useQueryClient();
@@ -438,30 +311,126 @@ export default function StudentSetupPage() {
   const { studentId } = useParams<{studentId:string}>();
   const navigate = useNavigate();
   const [params,setParams] = useSearchParams();
+  const setupShellRef = useRef<HTMLDivElement>(null);
   const tabs = ["subjects","goals","schedule","settings","preview"];
   const activeTab = tabs.includes(params.get("tab") ?? "") ? params.get("tab")! : "subjects";
-  const setActiveTab = (value:string) => { const next = new URLSearchParams(params); next.set("tab",value); setParams(next,{replace:true}); };
-  const [activeSchedule,setActiveSchedule] = useState<string>("overview");
+  const scrollToSetupContent = () => {
+    window.requestAnimationFrame(() => setupShellRef.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    }));
+  };
+  const setActiveTab = (value:string) => {
+    const next = new URLSearchParams(params);
+    next.set("tab",value);
+    setParams(next,{replace:true});
+    scrollToSetupContent();
+  };
+  const [activeSchedule, setActiveScheduleState] = useState<ScheduleKind | "overview">("school-schedule");
+  const setActiveSchedule = (value: ScheduleKind | "overview") => {
+    setActiveScheduleState(value);
+    scrollToSetupContent();
+  };
+  const activeStepIndex = setupSteps.findIndex(step => step.key === activeTab);
+  const scheduleStepIndex = activeSchedule === "overview" ? -1 : scheduleStepKinds.indexOf(activeSchedule);
   const students = useQuery({queryKey:["students"],queryFn:studentsApi.list});
   const student = students.data?.find(item => item.id === studentId);
-  const selected = useQuery({queryKey:["student-subjects",studentId],queryFn:() => plannerInputsApi.selections(studentId!),enabled:!!studentId && !!student});
   if(!studentId) return <Alert type="error" showIcon title="Thiếu mã học sinh" />;
   if(students.isLoading) return <LoadingState />;
   if(students.isError) return <Alert type="error" showIcon title="Không tải được học sinh" action={<Button onClick={() => void students.refetch()}>Thử lại</Button>} />;
   if(!student || !student.grade) return <Alert type="error" showIcon title="Không tìm thấy hồ sơ học sinh" action={<Button onClick={() => navigate("/parent/dashboard")}>Về hồ sơ học sinh</Button>} />;
+  const renderStepNavigation = (previousTab: string | null, nextTab: string | null) => (
+    <div className="setup-flow-footer">
+      <p className="setup-flow-hint">
+        {activeTab === "settings"
+          ? "Có thể giữ thiết lập mặc định và điều chỉnh lại bất cứ lúc nào."
+          : "Bạn có thể quay lại chỉnh sửa bất cứ lúc nào."}
+      </p>
+      <div className="setup-flow-actions">
+        {previousTab && <Button onClick={() => setActiveTab(previousTab)}><ArrowLeftOutlined /> Quay lại</Button>}
+        {nextTab && (
+          <Button type="primary" onClick={() => setActiveTab(nextTab)}>
+            Tiếp theo: {setupSteps.find(step => step.key === nextTab)?.title ?? "Xem trước"} <ArrowRightOutlined />
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+  const renderScheduleNavigation = () => {
+    const previousKind = scheduleStepIndex > 0 ? scheduleStepKinds[scheduleStepIndex - 1] : null;
+    const nextKind = scheduleStepIndex < scheduleStepKinds.length - 1
+      ? scheduleStepKinds[scheduleStepIndex + 1]
+      : null;
+    return (
+      <div className="setup-flow-footer">
+        <p className="setup-flow-hint">Bạn có thể quay lại chỉnh sửa hoặc bổ sung lịch sau.</p>
+        <div className="setup-flow-actions">
+          <Button onClick={() => previousKind ? setActiveSchedule(previousKind) : setActiveTab("goals")}>
+            <ArrowLeftOutlined /> Quay lại: {previousKind ? scheduleLabels[previousKind] : "Mục tiêu"}
+          </Button>
+          <Button type="primary" onClick={() => nextKind ? setActiveSchedule(nextKind) : setActiveTab("settings")}>
+            Tiếp theo: {nextKind ? scheduleLabels[nextKind] : setupSteps[3].title} <ArrowRightOutlined />
+          </Button>
+        </div>
+      </div>
+    );
+  };
   return <div className="page-stack">
     <div><Button type="text" onClick={() => navigate("/parent/dashboard")} style={{paddingInline:0}}>← Hồ sơ học sinh</Button></div>
     <PageHeader eyebrow={`THIẾT LẬP CÁ NHÂN · LỚP ${student.grade}`} title={`Thiết lập kế hoạch cho ${student.full_name}`} description="Chọn môn, sắp xếp nhịp sinh hoạt và kiểm tra lịch trước khi tạo kế hoạch."
       action={<Button type="primary" icon={<CalendarOutlined />} onClick={() => setActiveTab("preview")}>Xem trước kế hoạch</Button>} />
-    <div className="setup-steps"><button className="setup-step" onClick={() => setActiveTab("subjects")}><span>01</span><div><strong>Môn & mục tiêu</strong><p>{selected.data?.length ? `${selected.data.length} môn đã chọn` : "Con muốn tập trung vào điều gì?"}</p></div></button><button className="setup-step" onClick={() => setActiveTab("schedule")}><span>02</span><div><strong>Lịch & nhịp học</strong><p>Giờ ở trường, giờ rảnh và khoảng nghỉ</p></div></button><button className="setup-step" onClick={() => setActiveTab("preview")}><span>03</span><div><strong>Kiểm tra & tạo lịch</strong><p>Xem sức chứa tuần và phiên dự kiến</p></div></button></div>
-    <div className="setup-shell">
-      <MobileTabSelect label="Phần thiết lập" value={activeTab} onChange={setActiveTab} options={[{value:"subjects",label:"Môn học"},{value:"goals",label:"Mục tiêu"},{value:"schedule",label:"Lịch và thời gian"},{value:"settings",label:"Giới hạn học"},{value:"preview",label:"Xem trước giờ học"}]} />
+    <div className="setup-progress-heading">
+      <strong>Bước {activeStepIndex + 1} / {setupSteps.length}</strong>
+      <span>{activeTab === "settings" ? "Tùy chỉnh thêm · Không bắt buộc" : setupSteps[activeStepIndex]?.description}</span>
+    </div>
+    <div className="setup-steps" aria-label="Các bước thiết lập kế hoạch">
+      {setupSteps.map((step, index) => (
+        <button
+          type="button"
+          className={`setup-step${index === activeStepIndex ? " is-active" : ""}`}
+          key={step.key}
+          aria-current={index === activeStepIndex ? "step" : undefined}
+          onClick={() => setActiveTab(step.key)}
+        >
+          <span>{step.number}</span>
+          <div><strong>{step.title}</strong><p>{step.description}</p></div>
+        </button>
+      ))}
+    </div>
+    <div className="setup-shell" ref={setupShellRef}>
       <Tabs className="setup-tabs" activeKey={activeTab} onChange={setActiveTab} items={[
-        {key:"subjects",label:"Môn học",children:<SubjectsPanel studentId={studentId} grade={student.grade} />},
-        {key:"goals",label:"Mục tiêu",children:<GoalsPanel studentId={studentId} />},
-        {key:"schedule",label:"Lịch và thời gian",children:<><MobileTabSelect label="Loại lịch" value={activeSchedule} onChange={setActiveSchedule} options={[{value:"overview",label:"Toàn bộ lịch (Tổng quan)"}, ...(Object.keys(scheduleLabels) as ScheduleKind[]).map(kind => ({value:kind,label:scheduleLabels[kind]}))]} /><Tabs className="setup-schedule-tabs" activeKey={activeSchedule} onChange={key => setActiveSchedule(key)} items={[{key:"overview",label:"Toàn bộ lịch (Tổng quan)",children:<MasterScheduleView studentId={studentId} onNavigateTab={k => setActiveSchedule(k)} />}, ...(Object.keys(scheduleLabels) as ScheduleKind[]).map(kind => ({key:kind,label:scheduleLabels[kind],children:<SchedulePanel studentId={studentId} kind={kind} />}))]} /></>},
-        {key:"settings",label:"Giới hạn học",children:<SettingsPanel studentId={studentId} />},
-        {key:"preview",label:"Xem trước giờ học",children:<PreviewPanel studentId={studentId} timezone={student.timezone} />},
+        {key:"subjects",label:"Môn học",children:<><SubjectsPanel studentId={studentId} grade={student.grade} />{renderStepNavigation(null,"goals")}</>},
+        {key:"goals",label:"Mục tiêu",children:<><GoalsPanel studentId={studentId} />{renderStepNavigation("subjects","schedule")}</>},
+        {key:"schedule",label:"Lịch và thời gian",children:<>
+          <div className="setup-schedule-context" aria-live="polite">
+            <div>
+              <h2>{activeSchedule === "overview" ? "Tổng quan lịch học" : scheduleLabels[activeSchedule]}</h2>
+              <p>{activeSchedule === "overview" ? "Xem các lịch đã nhập trong cùng một tuần." : scheduleStepDescriptions[activeSchedule]}</p>
+            </div>
+            {activeSchedule === "overview"
+              ? <Button type="link" onClick={() => setActiveSchedule("school-schedule")}>Quay lại các bước nhập lịch</Button>
+              : <Button type="link" icon={<CalendarOutlined />} onClick={() => setActiveSchedule("overview")}>Xem tổng quan tuần</Button>}
+          </div>
+          <div className="setup-schedule-progress" aria-label="Các bước nhập lịch">
+            {scheduleStepKinds.map((kind, index) => (
+              <button
+                type="button"
+                className={`setup-schedule-step${activeSchedule === kind ? " is-active" : ""}`}
+                key={kind}
+                aria-current={activeSchedule === kind ? "step" : undefined}
+                onClick={() => setActiveSchedule(kind)}
+              >
+                <span>{index + 1}</span><strong>{scheduleLabels[kind]}</strong>
+              </button>
+            ))}
+          </div>
+          {activeSchedule === "overview"
+            ? <MasterScheduleView studentId={studentId} onNavigateTab={setActiveSchedule} />
+            : <SchedulePanel studentId={studentId} kind={activeSchedule} />}
+          {renderScheduleNavigation()}
+        </>},
+        {key:"settings",label:"Tùy chỉnh giới hạn",children:<><SettingsPanel studentId={studentId} />{renderStepNavigation("schedule","preview")}</>},
+        {key:"preview",label:"Xem trước kế hoạch",children:<><PreviewPanel studentId={studentId} timezone={student.timezone} />{renderStepNavigation("schedule",null)}</>},
       ]} />
     </div>
   </div>;

@@ -369,6 +369,26 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   padding: 0 8px;
 }
 
+.app-sidebar.ant-layout-sider-collapsed .sidebar-section-label,
+.app-sidebar.ant-layout-sider-collapsed .sidebar-note,
+.app-sidebar.ant-layout-sider-collapsed .sidebar-footer {
+  display: none;
+}
+
+.app-sidebar.ant-layout-sider-collapsed .sidebar-inner {
+  align-items: center;
+  padding-inline: 8px;
+}
+
+.app-sidebar.ant-layout-sider-collapsed nav,
+.app-sidebar.ant-layout-sider-collapsed .ant-menu {
+  width: 100%;
+}
+
+.app-sidebar.ant-layout-sider-collapsed .ant-menu-inline-collapsed > .ant-menu-item {
+  padding-inline: calc(50% - 8px) !important;
+}
+
 .sidebar-status-dot {
   width: 6px;
   height: 6px;
@@ -449,8 +469,12 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   background: var(--bg-soft);
 }
 
-.app-mobile-menu-button, .app-header-mobile-brand {
+.app-header-mobile-brand {
   display: none;
+}
+
+.app-mobile-menu-button {
+  display: inline-grid;
 }
 
 .header-profile {
@@ -614,6 +638,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 
 .page-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   min-width: 0;
 }
@@ -970,6 +995,33 @@ html .ant-tag.ant-tag-purple {
     align-items: flex-start;
     flex-wrap: wrap;
   }
+  .header-breadcrumb {
+    display: none;
+  }
+  .app-sidebar {
+    position: fixed !important;
+    top: 64px !important;
+    height: calc(100dvh - 64px);
+    left: 0;
+    z-index: 900;
+  }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 64px 0 0;
+    z-index: 800;
+    background: rgba(11, 15, 25, 0.65);
+    backdrop-filter: blur(2px);
+    border: 0;
+  }
+  .mobile-tab-select {
+    display: block;
+    width: 100%;
+    margin-bottom: 14px;
+  }
+  .setup-schedule-tabs > .ant-tabs-nav {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) {
@@ -980,9 +1032,6 @@ html .ant-tag.ant-tag-purple {
   }
   .app-header-start, .app-header-end {
     gap: 8px;
-  }
-  .app-mobile-menu-button {
-    display: inline-grid;
   }
   .app-header-brand .brand-mark {
     display: none;
@@ -996,13 +1045,6 @@ html .ant-tag.ant-tag-purple {
   .header-breadcrumb, .app-header-user-label, .profile-chevron {
     display: none;
   }
-  .app-sidebar {
-    position: fixed !important;
-    top: 64px !important;
-    height: calc(100dvh - 64px);
-    left: 0;
-    z-index: 900;
-  }
   .sidebar-inner {
     padding-top: 20px;
   }
@@ -1011,15 +1053,6 @@ html .ant-tag.ant-tag-purple {
   }
   .sidebar-note {
     margin-top: auto;
-  }
-  .sidebar-backdrop {
-    display: block;
-    position: fixed;
-    inset: 64px 0 0;
-    z-index: 800;
-    background: rgba(11, 15, 25, 0.65);
-    backdrop-filter: blur(2px);
-    border: 0;
   }
   .app-main-content {
     padding: 20px 14px 16px;
@@ -1063,12 +1096,7 @@ html .ant-tag.ant-tag-purple {
   .page-stack {
     gap: 16px;
   }
-  .mobile-tab-select {
-    display: block;
-    width: 100%;
-    margin-bottom: 14px;
-  }
-  .setup-tabs > .ant-tabs-nav, .setup-schedule-tabs > .ant-tabs-nav {
+  .setup-tabs > .ant-tabs-nav {
     display: none;
   }
   .app-content-footer {

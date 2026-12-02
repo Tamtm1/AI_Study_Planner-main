@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Card, Select, Tabs } from "antd";
 import {
+  ArrowLeftOutlined,
+  ArrowRightOutlined,
   AppstoreOutlined,
   CalendarOutlined,
   ClockCircleOutlined,
@@ -29,9 +31,17 @@ const tabItemsConfig: { key: TimetableTabKey; label: string; icon: any }[] = [
   { key: "blocked-times", label: "Ăn, nghỉ và việc khác", icon: CoffeeOutlined },
 ];
 
+const scheduleSequence: ScheduleKind[] = [
+  "school-schedule",
+  "extra-classes",
+  "availability",
+  "blocked-times",
+];
+
 export default function TimetablePage() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
+  const setupShellRef = useRef<HTMLDivElement>(null);
   const initialTab = (params.get("tab") as TimetableTabKey) || "overview";
   const [activeTab, setActiveTab] = useState<TimetableTabKey>(initialTab);
 
@@ -40,10 +50,54 @@ export default function TimetablePage() {
     students.data?.find((student) => student.id === params.get("student")) ?? students.data?.[0];
 
   const handleTabChange = (key: string) => {
-    setActiveTab(key as TimetableTabKey);
+    const tab = tabItemsConfig.find((item) => item.key === key);
+    if (!tab) return;
+    setActiveTab(tab.key);
     const next = new URLSearchParams(params);
-    next.set("tab", key);
+    next.set("tab", tab.key);
     setParams(next, { replace: true });
+    window.requestAnimationFrame(() => setupShellRef.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    }));
+  };
+
+  const renderScheduleNavigation = () => {
+    const scheduleIndex = activeTab === "overview" ? -1 : scheduleSequence.indexOf(activeTab);
+    const previousKind = scheduleIndex > 0 ? scheduleSequence[scheduleIndex - 1] : null;
+    const nextKind = scheduleIndex < scheduleSequence.length - 1
+      ? scheduleSequence[scheduleIndex + 1]
+      : null;
+    const nextLabel = nextKind
+      ? tabItemsConfig.find((item) => item.key === nextKind)?.label ?? "Lịch tiếp theo"
+      : "Giới hạn học";
+
+    return (
+      <div className="setup-flow-footer">
+        <p className="setup-flow-hint">
+          Bạn có thể quay lại chỉnh sửa lịch bất cứ lúc nào.
+        </p>
+        <div className="setup-flow-actions">
+          {previousKind && (
+            <Button onClick={() => handleTabChange(previousKind)}>
+              <ArrowLeftOutlined /> Quay lại: {tabItemsConfig.find((item) => item.key === previousKind)?.label}
+            </Button>
+          )}
+          <Button
+            type="primary"
+            onClick={() => {
+              if (nextKind) {
+                handleTabChange(nextKind);
+              } else if (active) {
+                navigate(`/parent/students/${active.id}/setup?tab=settings`);
+              }
+            }}
+          >
+            {activeTab === "overview" ? "Nhập lịch học" : `Tiếp theo: ${nextLabel}`} <ArrowRightOutlined />
+          </Button>
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -98,7 +152,7 @@ export default function TimetablePage() {
             </Button>
           </div>
 
-          <div className="setup-shell">
+          <div className="setup-shell" ref={setupShellRef}>
             <MobileTabSelect
               label="Loại lịch"
               value={activeTab}
@@ -135,6 +189,7 @@ export default function TimetablePage() {
                 };
               })}
             />
+            {renderScheduleNavigation()}
           </div>
         </>
       ) : (

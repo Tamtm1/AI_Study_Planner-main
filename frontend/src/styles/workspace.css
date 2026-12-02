@@ -1023,6 +1023,11 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
+  scroll-margin-top: 16px;
+}
+
+.setup-shell > .setup-tabs > .ant-tabs-nav {
+  display: none;
 }
 
 /* Cards inside setup-shell / schedule panels should always have balanced breathing room */
@@ -1083,9 +1088,23 @@
   }
 }
 
+.setup-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.setup-progress-heading strong {
+  color: var(--text-primary);
+}
+
 .setup-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 22px;
 }
@@ -1107,6 +1126,16 @@
   background: var(--bg-soft);
 }
 
+.setup-step:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.setup-step.is-active {
+  border-color: var(--primary);
+  background: var(--blue-bg);
+}
+
 .setup-step > span {
   display: grid;
   place-items: center;
@@ -1120,6 +1149,11 @@
   font-weight: 700;
 }
 
+.setup-step.is-active > span {
+  background: var(--primary);
+  color: #fff;
+}
+
 .setup-step strong {
   font-size: 13px;
   font-weight: 600;
@@ -1130,6 +1164,111 @@
   font-size: 11px;
   color: var(--text-secondary);
   margin: 3px 0 0;
+}
+
+.setup-flow-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.setup-flow-hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.setup-flow-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.setup-schedule-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+}
+
+.setup-schedule-context h2 {
+  margin: 4px 0;
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.setup-schedule-context p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.setup-schedule-progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.setup-schedule-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.setup-schedule-step:hover,
+.setup-schedule-step.is-active {
+  border-color: var(--primary);
+  background: var(--blue-bg);
+}
+
+.setup-schedule-step:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.setup-schedule-step > span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.setup-schedule-step.is-active > span {
+  background: var(--primary);
+  color: #fff;
+}
+
+.setup-schedule-step strong {
+  font-size: 12px;
+  line-height: 1.35;
 }
 
 .settings-fields {
@@ -1308,6 +1447,9 @@
   .profile-grid {
     grid-template-columns: 1fr;
   }
+  .setup-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 767px) {
@@ -1442,14 +1584,39 @@
   }
   .setup-steps {
     gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .setup-step {
     padding: 10px;
-    flex-direction: column;
+    align-items: center;
     gap: 6px;
   }
   .setup-step p {
     display: none;
+  }
+  .setup-flow-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .setup-flow-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .setup-flow-actions .ant-btn {
+    width: 100%;
+  }
+  .setup-schedule-context {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+  }
+  .setup-schedule-progress {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .setup-schedule-step {
+    padding: 8px;
   }
   .settings-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
